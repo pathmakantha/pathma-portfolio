@@ -30,7 +30,7 @@ export const projects: readonly Project[] = [
     description:
       "English and cross-cultural communication skills for Sri Lankan learners, with the tools their teachers need to guide it. One React Native + Expo codebase serving two role-based experiences across 20+ screens — AI conversation practice, gamified quizzes and cultural missions for learners; lesson planning, progress tracking and class analytics for teachers.",
     role: "Full-stack product engineer — mobile architecture, UI system and data model",
-    meta: "2026 · iOS & Android",
+    meta: "2024 · iOS & Android",
     tags: [
       "React Native",
       "Expo",
@@ -62,7 +62,7 @@ export const projects: readonly Project[] = [
     description:
       "Fleet and vehicle maintenance tracking for owners and small fleets. Tracks odometer readings and licence, insurance, emission and service expiry dates, deriving HEALTHY / DUE SOON / URGENT badges and reminders, with a maintenance history log and cost analytics. Expo client over an Express + PostgreSQL (Prisma) REST API with JWT and Firebase Admin auth.",
     role: "Full-stack developer",
-    meta: "2026 · Mobile + API",
+    meta: "2025 · Mobile + API",
     tags: ["React Native", "TypeScript", "Express", "PostgreSQL", "Prisma"],
     repo: "https://github.com/pathmakantha/autocare-workspace",
   },
@@ -72,7 +72,7 @@ export const projects: readonly Project[] = [
     description:
       "A React Native trip planner that builds a Sri Lanka itinerary around the traveller's budget — budget-driven setup with a live slider, a discover feed, and a full auth flow with OTP verification. Firebase Authentication, Redux Toolkit, and i18next with English localised and five more languages scaffolded. Built on React Native's New Architecture.",
     role: "Mobile app developer",
-    meta: "2026 · iOS & Android",
+    meta: "2024 · iOS & Android",
     tags: [
       "React Native",
       "TypeScript",

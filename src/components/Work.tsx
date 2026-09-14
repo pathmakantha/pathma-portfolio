@@ -26,7 +26,11 @@ function Title({ project }: { project: Project }) {
   const label = project.href ? "View project" : "View source on GitHub";
 
   if (!destination) {
-    return <h3 className="text-[17px] font-semibold tracking-[-0.02em]">{project.name}</h3>;
+    return (
+      <h3 className="text-[17px] font-semibold tracking-[-0.02em]">
+        {project.name}
+      </h3>
+    );
   }
 
   return (
@@ -72,7 +76,9 @@ function FeaturedCard({ project }: { project: Project }) {
         </p>
       )}
 
-      <p className="relative z-10 mt-2 text-[13.5px] text-ink-2">{project.description}</p>
+      <p className="relative z-10 mt-2 text-[13.5px] text-ink-2">
+        {project.description}
+      </p>
 
       <Tags items={project.tags} />
     </SpotlightCard>
@@ -81,11 +87,14 @@ function FeaturedCard({ project }: { project: Project }) {
 
 export function Work() {
   return (
-    <section id="work" className="scroll-mt-21 border-b border-line py-[clamp(60px,9vw,110px)]">
+    <section
+      id="work"
+      className="scroll-mt-21 border-b border-line py-[clamp(60px,9vw,110px)]"
+    >
       <Shell>
         <Heading
           title="Featured work"
-          sub="Four products, built end to end — mobile, web and a browser extension."
+          sub="Mobile, web and a browser extension."
         />
 
         <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
@@ -97,7 +106,10 @@ export function Work() {
         </div>
 
         <div className="mt-13">
-          <Heading title="Earlier work" sub="University projects and earlier builds." />
+          <Heading
+            title="Earlier work"
+            sub="University projects and earlier builds."
+          />
 
           <Reveal className="flex flex-col">
             {earlier.map((p) => (
@@ -120,12 +132,16 @@ export function Work() {
                       p.name
                     )}
                   </h3>
-                  <span className="font-mono text-[10.5px] text-muted">{p.meta}</span>
+                  <span className="font-mono text-[10.5px] text-muted">
+                    {p.meta}
+                  </span>
                 </div>
 
                 <div>
                   <p className="text-[13.5px] text-ink-2">{p.description}</p>
-                  <p className="mt-1.5 font-mono text-[10.5px] text-muted">{p.tags.join(" · ")}</p>
+                  <p className="mt-1.5 font-mono text-[10.5px] text-muted">
+                    {p.tags.join(" · ")}
+                  </p>
                 </div>
               </article>
             ))}
