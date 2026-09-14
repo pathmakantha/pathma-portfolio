@@ -1,0 +1,404 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════ design tokens ═══════════════════════════
+   Light is the base palette; dark overrides the same custom properties.
+   Every component styles through these tokens — no component should ever
+   hard-code a hex, or it will be wrong in one of the two themes.
+
+   Three viewer states are handled:
+     1. no attribute  → OS preference decides (prefers-color-scheme)
+     2. data-theme="dark"  → explicit choice wins over a light OS
+     3. data-theme="light" → explicit choice wins over a dark OS
+   ------------------------------------------------------------------- */
+@theme {
+  /* surfaces */
+  --color-bg: #fbfbfd;
+  --color-bg-2: #f3f3f7;
+  --color-card: #ffffff;
+  --color-card-2: #f7f7fb;
+  --color-glass: rgb(255 255 255 / 0.76);
+  --color-menu: rgb(255 255 255 / 0.94);
+  --color-hover: #f0f0f5;
+
+  /* lines */
+  --color-line: #e7e7ee;
+  --color-line-2: #d9d9e3;
+
+  /* text */
+  --color-ink: #15151b;
+  --color-ink-2: #55555f;
+  --color-muted: #83838e;
+  --color-name-2: #6f6f7d;
+
+  /* accents */
+  --color-accent: #5250d0;
+  --color-accent-2: #3f3dae;
+  --color-live: #0d9668;
+
+  /* solid button (inverted against the page) */
+  --color-solid: #15151b;
+  --color-solid-hover: #000000;
+  --color-on-solid: #fbfbfd;
+
+  /* secondary "Let's talk" button */
+  --color-btn: #f1f1f6;
+  --color-btn-border: #dedee7;
+  --color-btn-hover: #e7e7ef;
+  --color-btn-border-hover: #cbcbd8;
+
+  /* production-tier chips */
+  --color-tier-bg: #f0f0fb;
+  --color-tier-border: #dcdcf2;
+  --color-tier-ink: #3c3a92;
+
+  /* atmosphere */
+  --color-orb-light: rgb(82 80 208 / 0.1);
+  --color-orb-accent: rgb(82 80 208 / 0.14);
+  --color-orb-faint: rgb(82 80 208 / 0.05);
+  --color-grain: rgb(0 0 0 / 0.028);
+  --color-spot: rgb(82 80 208 / 0.09);
+
+  /* type */
+  --font-sans: var(--font-instrument), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sinhala: var(--font-sinhala), var(--font-instrument), sans-serif;
+}
+
+/* ── dark ── declared twice: once for the OS preference (unless the viewer
+   explicitly chose light), once for an explicit dark choice. ── */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg: #08080a;
+    --color-bg-2: #0b0b0e;
+    --color-card: #101013;
+    --color-card-2: #15151a;
+    --color-glass: rgb(20 20 25 / 0.72);
+    --color-menu: rgb(17 17 21 / 0.94);
+    --color-hover: #141419;
+
+    --color-line: #1b1b21;
+    --color-line-2: #26262e;
+
+    --color-ink: #f3f3f6;
+    --color-ink-2: #9e9ea9;
+    --color-muted: #6b6b76;
+    --color-name-2: #d6d6de;
+
+    --color-accent: #8e8cf5;
+    --color-accent-2: #c9c8ff;
+    --color-live: #5be0a8;
+
+    --color-solid: #f3f3f6;
+    --color-solid-hover: #ffffff;
+    --color-on-solid: #0a0a0c;
+
+    --color-btn: #212128;
+    --color-btn-border: #2e2e38;
+    --color-btn-hover: #2a2a34;
+    --color-btn-border-hover: #3a3a48;
+
+    --color-tier-bg: #14141b;
+    --color-tier-border: #242433;
+    --color-tier-ink: #dad9f2;
+
+    --color-orb-light: rgb(255 255 255 / 0.075);
+    --color-orb-accent: rgb(142 140 245 / 0.105);
+    --color-orb-faint: rgb(255 255 255 / 0.04);
+    --color-grain: rgb(255 255 255 / 0.035);
+    --color-spot: rgb(142 140 245 / 0.12);
+  }
+}
+
+:root[data-theme="dark"] {
+  --color-bg: #08080a;
+  --color-bg-2: #0b0b0e;
+  --color-card: #101013;
+  --color-card-2: #15151a;
+  --color-glass: rgb(20 20 25 / 0.72);
+  --color-menu: rgb(17 17 21 / 0.94);
+  --color-hover: #141419;
+
+  --color-line: #1b1b21;
+  --color-line-2: #26262e;
+
+  --color-ink: #f3f3f6;
+  --color-ink-2: #9e9ea9;
+  --color-muted: #6b6b76;
+  --color-name-2: #d6d6de;
+
+  --color-accent: #8e8cf5;
+  --color-accent-2: #c9c8ff;
+  --color-live: #5be0a8;
+
+  --color-solid: #f3f3f6;
+  --color-solid-hover: #ffffff;
+  --color-on-solid: #0a0a0c;
+
+  --color-btn: #212128;
+  --color-btn-border: #2e2e38;
+  --color-btn-hover: #2a2a34;
+  --color-btn-border-hover: #3a3a48;
+
+  --color-tier-bg: #14141b;
+  --color-tier-border: #242433;
+  --color-tier-ink: #dad9f2;
+
+  --color-orb-light: rgb(255 255 255 / 0.075);
+  --color-orb-accent: rgb(142 140 245 / 0.105);
+  --color-orb-faint: rgb(255 255 255 / 0.04);
+  --color-grain: rgb(255 255 255 / 0.035);
+  --color-spot: rgb(142 140 245 / 0.12);
+}
+
+@layer base {
+  :root {
+    --pad: clamp(18px, 4.4vw, 44px);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  :focus-visible {
+    outline: 1.5px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* Only the deliberate animations should cross-fade on a theme switch —
+     not every hover transition already on the element. */
+  html[data-theme-switching] *,
+  html[data-theme-switching] *::before,
+  html[data-theme-switching] *::after {
+    transition:
+      background-color 0.28s ease,
+      border-color 0.28s ease,
+      color 0.28s ease !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ───────────────────────── atmosphere ───────────────────────── */
+.orb {
+  position: absolute;
+  left: 56%;
+  top: -14%;
+  width: min(1080px, 128vw);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  filter: blur(26px);
+  background: radial-gradient(
+    circle,
+    transparent 0 27%,
+    var(--color-orb-light) 42%,
+    var(--color-orb-accent) 53%,
+    var(--color-orb-faint) 62%,
+    transparent 74%
+  );
+  animation: breathe 20s ease-in-out infinite;
+}
+
+.orb--footer {
+  left: 50%;
+  top: auto;
+  bottom: -58%;
+  width: min(920px, 120vw);
+  filter: blur(28px);
+  background: radial-gradient(
+    circle,
+    transparent 0 32%,
+    var(--color-orb-accent) 48%,
+    var(--color-orb-faint) 58%,
+    transparent 72%
+  );
+  animation: breathe 24s ease-in-out infinite reverse;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: translateX(-50%) scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateX(-53%) scale(1.09);
+    opacity: 1;
+  }
+}
+
+.rules {
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-line-2) 0 1px,
+    transparent 1px 92px
+  );
+  mask-image: linear-gradient(180deg, transparent, #000 18%, #000 64%, transparent);
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  background-image: radial-gradient(var(--color-grain) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+}
+
+.led-ring {
+  animation: ping-ring 2.4s ease-out infinite;
+}
+@keyframes ping-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.ticker-mask {
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+.ticker-track {
+  animation: ticker 46s linear infinite;
+}
+.ticker-mask:hover .ticker-track {
+  animation-play-state: paused;
+}
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.32s ease;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 50%),
+    var(--color-spot),
+    transparent 62%
+  );
+}
+.spotlight:hover::before {
+  opacity: 1;
+}
+
+.underline-grow {
+  background-image: linear-gradient(var(--color-accent), var(--color-accent));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1.5px;
+  transition: background-size 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.underline-grow:hover {
+  background-size: 100% 1.5px;
+}
+
+/* ───────────────────────── reveal system ─────────────────────────
+   The hidden state exists ONLY under html[data-anim], which a blocking
+   inline script sets before first paint and removes again if the React
+   bundle has not reported in. A blocked, failed or slow bundle can never
+   leave the page blank — the worst case is no animation.
+   --------------------------------------------------------------- */
+[data-anim] [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+[data-anim] [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+[data-anim] [data-rise] {
+  transform: translateY(108%);
+  transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+}
+[data-anim] [data-rise].is-in {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-anim] [data-reveal],
+  [data-anim] [data-rise] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Failsafe: `transition: none` also cancels a pending delayed transition,
+   so content appears at once rather than waiting on a delay never played. */
+[data-anim-off] [data-reveal],
+[data-anim-off] [data-rise] {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+  transition-delay: 0s !important;
+}
+
+/* ── theme toggle icon: show the theme you would switch TO ── */
+.light-icon {
+  display: block;
+}
+.dark-icon {
+  display: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .light-icon {
+    display: none;
+  }
+  :root:not([data-theme="light"]) .dark-icon {
+    display: block;
+  }
+}
+:root[data-theme="dark"] .light-icon {
+  display: none;
+}
+:root[data-theme="dark"] .dark-icon {
+  display: block;
+}
+:root[data-theme="light"] .light-icon {
+  display: block;
+}
+:root[data-theme="light"] .dark-icon {
+  display: none;
+}
