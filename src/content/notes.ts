@@ -39,3 +39,11 @@ export const notes: readonly Note[] = [
     status: "Planned",
   },
 ] as const;
+
+/**
+ * Only finished writing reaches the site. Until one of the entries above is
+ * marked "Published", the Notes section renders nothing at all — a list of
+ * unwritten articles reads worse to a recruiter than no list. Add the section
+ * back to `sections` in site.ts alongside the first published note.
+ */
+export const publishedNotes = notes.filter((n) => n.status === "Published");

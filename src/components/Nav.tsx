@@ -6,10 +6,11 @@ import { Arrow, FileIcon, GitHubIcon, LinkedInIcon, MailIcon } from "./icons";
 import { ThemeToggle } from "./ThemeToggle";
 
 const social = [
-  { label: "LinkedIn", href: site.links.linkedin, Icon: LinkedInIcon, external: true },
-  { label: "GitHub", href: site.links.github, Icon: GitHubIcon, external: true },
-  { label: "Email", href: `mailto:${site.email}`, Icon: MailIcon, external: false },
-  { label: "CV", href: site.cv, Icon: FileIcon, external: true },
+  { label: "LinkedIn", href: site.links.linkedin, Icon: LinkedInIcon, external: true, onPhone: false },
+  { label: "GitHub", href: site.links.github, Icon: GitHubIcon, external: true, onPhone: false },
+  { label: "Email", href: `mailto:${site.email}`, Icon: MailIcon, external: false, onPhone: false },
+  // CV stays visible at every width — it is the action a recruiter came for.
+  { label: "CV", href: site.cv, Icon: FileIcon, external: true, onPhone: true },
 ];
 
 export function Nav() {
@@ -44,7 +45,7 @@ export function Nav() {
 
           <a
             href={`mailto:${site.email}`}
-            className="group inline-flex items-center gap-1.5 rounded-full border border-btn-border bg-btn px-3.5 py-[7px] text-[13px] font-medium whitespace-nowrap transition-colors duration-200 hover:border-btn-border-hover hover:bg-btn-hover"
+            className="group hidden sm:inline-flex items-center gap-1.5 rounded-full border border-btn-border bg-btn px-3.5 py-[7px] text-[13px] font-medium whitespace-nowrap transition-colors duration-200 hover:border-btn-border-hover hover:bg-btn-hover"
           >
             Let&apos;s talk <Arrow />
           </a>
@@ -94,16 +95,18 @@ export function Nav() {
 
       <div className="flex items-center gap-1">
         <nav aria-label="Profiles" className="flex items-center gap-1">
-          {social.map(({ label, href, Icon, external }) => (
+          {social.map(({ label, href, Icon, external, onPhone }) => (
             <a
-            key={label}
-            href={href}
-            {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            className="inline-flex items-center gap-[7px] rounded-[10px] px-2 py-2 text-[13px] text-ink-2 transition-colors duration-200 hover:bg-hover hover:text-ink sm:px-3"
-          >
-            <Icon className="h-3.5 w-3.5 shrink-0" />
-            <span className="hidden lg:inline">{label}</span>
-          </a>
+              key={label}
+              href={href}
+              {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              className={`items-center gap-[7px] rounded-[10px] px-2 py-2 text-[13px] text-ink-2 transition-colors duration-200 hover:bg-hover hover:text-ink sm:px-3 ${
+                onPhone ? "inline-flex" : "hidden sm:inline-flex"
+              }`}
+            >
+              <Icon className="h-3.5 w-3.5 shrink-0" />
+              <span className="hidden lg:inline">{label}</span>
+            </a>
           ))}
         </nav>
         <ThemeToggle />

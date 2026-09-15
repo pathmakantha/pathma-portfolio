@@ -5,6 +5,22 @@ import { Reveal } from "./Reveal";
 import { SpotlightCard } from "./SpotlightCard";
 import { Arrow } from "./icons";
 
+/** Verified technical facts, sized to be read in a glance rather than parsed. */
+function Highlights({ items }: { items: readonly string[] }) {
+  return (
+    <ul className="relative z-10 mt-3 flex flex-wrap gap-1.5">
+      {items.map((h) => (
+        <li
+          key={h}
+          className="rounded-md border border-accent/25 bg-accent/[0.06] px-2 py-1 text-[11.5px] font-medium text-ink-2"
+        >
+          {h}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function Tags({ items }: { items: readonly string[] }) {
   return (
     <ul className="relative z-10 mt-3 flex flex-wrap gap-1.5">
@@ -26,11 +42,7 @@ function Title({ project }: { project: Project }) {
   const label = project.href ? "View project" : "View source on GitHub";
 
   if (!destination) {
-    return (
-      <h3 className="text-[17px] font-semibold tracking-[-0.02em]">
-        {project.name}
-      </h3>
-    );
+    return <h3 className="text-[17px] font-semibold tracking-[-0.02em]">{project.name}</h3>;
   }
 
   return (
@@ -63,10 +75,12 @@ function FeaturedCard({ project }: { project: Project }) {
         </div>
       )}
 
-      <div className="relative z-10 flex items-start justify-between gap-3.5">
+      {/* Stacks below sm: on a narrow phone the meta cannot share a row with
+          the title without running off the card. */}
+      <div className="relative z-10 flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-3.5">
         <Title project={project} />
-        <span className="shrink-0 pt-0.5 font-mono text-[10.5px] whitespace-nowrap text-muted">
-          {project.meta}
+        <span className="font-mono text-[10.5px] text-muted sm:shrink-0 sm:pt-0.5 sm:text-right">
+          {project.kind ? `${project.kind} · ${project.meta}` : project.meta}
         </span>
       </div>
 
@@ -76,9 +90,9 @@ function FeaturedCard({ project }: { project: Project }) {
         </p>
       )}
 
-      <p className="relative z-10 mt-2 text-[13.5px] text-ink-2">
-        {project.description}
-      </p>
+      {project.highlights && <Highlights items={project.highlights} />}
+
+      <p className="relative z-10 mt-3 text-[13.5px] text-ink-2">{project.description}</p>
 
       <Tags items={project.tags} />
     </SpotlightCard>
@@ -87,14 +101,11 @@ function FeaturedCard({ project }: { project: Project }) {
 
 export function Work() {
   return (
-    <section
-      id="work"
-      className="scroll-mt-21 border-b border-line py-[clamp(60px,9vw,110px)]"
-    >
+    <section id="work" className="scroll-mt-21 border-b border-line py-[clamp(60px,9vw,110px)]">
       <Shell>
         <Heading
           title="Featured work"
-          sub="Mobile, web and a browser extension."
+          sub="Four products, built end to end — mobile, web and a browser extension."
         />
 
         <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
@@ -106,10 +117,7 @@ export function Work() {
         </div>
 
         <div className="mt-13">
-          <Heading
-            title="Earlier work"
-            sub="University projects and earlier builds."
-          />
+          <Heading title="Earlier work" sub="University projects and earlier builds." />
 
           <Reveal className="flex flex-col">
             {earlier.map((p) => (
@@ -117,7 +125,7 @@ export function Work() {
                 key={p.name}
                 className="group grid grid-cols-1 gap-1.5 border-t border-line py-4 first:border-t-0 first:pt-0 sm:grid-cols-[minmax(0,260px)_minmax(0,1fr)] sm:items-baseline sm:gap-6"
               >
-                <div className="flex items-baseline gap-3">
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                   <h3 className="text-[14.5px] font-medium">
                     {p.repo ? (
                       <a
@@ -133,15 +141,13 @@ export function Work() {
                     )}
                   </h3>
                   <span className="font-mono text-[10.5px] text-muted">
-                    {p.meta}
+                    {p.kind ? `${p.kind} · ${p.meta}` : p.meta}
                   </span>
                 </div>
 
                 <div>
                   <p className="text-[13.5px] text-ink-2">{p.description}</p>
-                  <p className="mt-1.5 font-mono text-[10.5px] text-muted">
-                    {p.tags.join(" · ")}
-                  </p>
+                  <p className="mt-1.5 font-mono text-[10.5px] text-muted">{p.tags.join(" · ")}</p>
                 </div>
               </article>
             ))}

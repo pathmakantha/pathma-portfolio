@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { site } from "@/content/site";
 
-export const alt = `${site.name} — ${site.role}`;
+export const alt = `${site.name} — ${site.roleLine}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -44,7 +44,7 @@ export default function OpengraphImage() {
           </div>
         </div>
         <div style={{ fontSize: 27, color: "#9e9ea9", marginTop: 38 }}>
-          React · React Native · TypeScript · Node.js
+          TypeScript · React · React Native · Next.js · Node.js
         </div>
       </div>
     ),

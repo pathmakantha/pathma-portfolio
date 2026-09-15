@@ -1,6 +1,6 @@
 import { site } from "@/content/site";
 import { Greeting } from "./Greeting";
-import { Arrow } from "./icons";
+import { Arrow, GitHubIcon, LinkedInIcon, MailIcon } from "./icons";
 
 /** Renders **bold** spans in the intro copy without pulling in a markdown parser. */
 function Emphasised({ text }: { text: string }) {
@@ -20,6 +20,9 @@ function Emphasised({ text }: { text: string }) {
 }
 
 const maskLine = "block overflow-hidden pb-[0.06em] [clip-path:inset(-6%_-30%_0_-2%)]";
+
+const secondaryCta =
+  "group inline-flex items-center gap-2 rounded-full border border-line-2 px-[18px] py-3.5 text-sm font-medium text-ink-2 transition-[transform,border-color,color] duration-200 ease-[cubic-bezier(.2,.8,.2,1)] hover:-translate-y-0.5 hover:border-btn-border-hover hover:text-ink";
 
 export function Hero() {
   return (
@@ -53,18 +56,33 @@ export function Hero() {
               </span>
             </h1>
 
+            {/* Role stated plainly, directly under the name — the first fact a
+                recruiter needs and the one the old hero made them hunt for. */}
+            <p
+              data-reveal
+              data-enter
+              style={{ transitionDelay: "0.2s" }}
+              className="mt-5 text-[clamp(16px,1.9vw,19px)] font-medium tracking-[-0.02em] text-ink"
+            >
+              {site.role}
+              <span className="text-muted"> · </span>
+              <span className="text-ink-2">React, React Native, TypeScript</span>
+            </p>
+
             <p
               data-reveal
               data-enter
               style={{ transitionDelay: "0.26s" }}
-              className="mt-6 mb-7 inline-flex items-center gap-2.5 text-[13px] text-ink-2"
+              className="mt-4 mb-7 inline-flex items-center gap-2.5 text-[13px] text-ink-2"
             >
               <span className="relative h-[7px] w-[7px] shrink-0 rounded-full bg-live">
                 <span className="led-ring absolute -inset-1 rounded-full border border-live opacity-45" />
               </span>
-              Available for remote roles · {site.location}, {site.timezone}
+              {site.availability} · {site.timezone}
             </p>
 
+            {/* Recruiter-first order: the CV, then the code, then the profile,
+                then a way to reach him. */}
             <div
               data-reveal
               data-enter
@@ -72,18 +90,21 @@ export function Hero() {
               className="flex flex-wrap gap-2.5"
             >
               <a
-                href={`mailto:${site.email}`}
-                className="group inline-flex items-center gap-2.5 rounded-full bg-solid px-[22px] py-3.5 text-sm font-medium text-on-solid transition-[transform,background-color] duration-200 ease-[cubic-bezier(.2,.8,.2,1)] hover:-translate-y-0.5 hover:bg-solid-hover"
-              >
-                Schedule a call <Arrow />
-              </a>
-              <a
                 href={site.cv}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2.5 rounded-full border border-line-2 px-[22px] py-3.5 text-sm font-medium text-ink-2 transition-[transform,border-color,color] duration-200 ease-[cubic-bezier(.2,.8,.2,1)] hover:-translate-y-0.5 hover:border-btn-border-hover hover:text-ink"
+                className="group inline-flex items-center gap-2.5 rounded-full bg-solid px-[22px] py-3.5 text-sm font-medium text-on-solid transition-[transform,background-color] duration-200 ease-[cubic-bezier(.2,.8,.2,1)] hover:-translate-y-0.5 hover:bg-solid-hover"
               >
-                Open CV <Arrow />
+                View CV <Arrow />
+              </a>
+              <a href={site.links.github} target="_blank" rel="noopener noreferrer" className={secondaryCta}>
+                <GitHubIcon className="h-3.5 w-3.5" /> GitHub
+              </a>
+              <a href={site.links.linkedin} target="_blank" rel="noopener noreferrer" className={secondaryCta}>
+                <LinkedInIcon className="h-3.5 w-3.5" /> LinkedIn
+              </a>
+              <a href={`mailto:${site.email}`} className={secondaryCta}>
+                <MailIcon className="h-3.5 w-3.5" /> Email
               </a>
             </div>
           </div>

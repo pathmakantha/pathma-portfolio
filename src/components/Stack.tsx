@@ -22,16 +22,30 @@ export function Stack() {
                 <p className="mt-0.5 text-[12.5px] leading-snug text-muted">{tier.note}</p>
               </div>
 
-              <ul className="flex flex-wrap gap-1.5">
-                {tier.items.map((item) => (
-                  <li
-                    key={item}
-                    className={`rounded-lg border px-2.5 py-1.5 text-[12.5px] transition-[border-color,color,transform] duration-200 hover:-translate-y-px hover:border-line-2 hover:text-ink ${chipTone[tier.id]}`}
+              <div className="flex flex-col gap-3">
+                {tier.groups.map((group) => (
+                  <div
+                    key={group.label || tier.id}
+                    className="grid grid-cols-1 gap-1.5 sm:grid-cols-[112px_minmax(0,1fr)] sm:items-baseline sm:gap-4"
                   >
-                    {item}
-                  </li>
+                    {group.label && (
+                      <h4 className="font-mono text-[10px] tracking-[0.12em] text-muted uppercase">
+                        {group.label}
+                      </h4>
+                    )}
+                    <ul className={`flex flex-wrap gap-1.5 ${group.label ? "" : "sm:col-span-2"}`}>
+                      {group.items.map((item) => (
+                        <li
+                          key={item}
+                          className={`rounded-lg border px-2.5 py-1.5 text-[12.5px] transition-[border-color,color,transform] duration-200 hover:-translate-y-px hover:border-line-2 hover:text-ink ${chipTone[tier.id]}`}
+                        >
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 ))}
-              </ul>
+              </div>
             </div>
           </Reveal>
         ))}

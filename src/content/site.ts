@@ -6,9 +6,6 @@
  *   1. NEXT_PUBLIC_SITE_URL — set this once a custom domain is pointed here.
  *   2. The Vercel production domain, injected automatically on Vercel.
  *   3. localhost, for `yarn dev`.
- *
- * So a fresh deploy is correct with no configuration, and stays correct when
- * a domain is added.
  */
 function resolveSiteUrl(): string {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL;
@@ -24,12 +21,16 @@ export const site = {
   name: "Pathma Kudagammana",
   first: "Pathma",
   last: "Kudagammana",
-  role: "Full-Stack Software Engineer",
+  role: "Software Engineer",
+  /** Used in the page title after the name — keep it short and scannable. */
+  roleLine: "Software Engineer · React, React Native, TypeScript",
   url: resolveSiteUrl(),
   description:
-    "Full-Stack Software Engineer building web and cross-platform mobile products with React, React Native, Next.js and TypeScript. Based in Sri Lanka, open to remote roles.",
+    "Software Engineer with 3+ years of production experience building web and mobile products in TypeScript, React, React Native, Next.js and Node.js. Open to remote roles with international product teams.",
   location: "Sri Lanka",
   timezone: "UTC+5:30",
+  /** Availability line — timezone first; location is secondary for remote hiring. */
+  availability: "Open to remote opportunities",
   email: "pathmakantha@gmail.com",
   cv: "/Pathma-Kudagammana-CV.pdf",
   links: {
@@ -42,25 +43,29 @@ export const site = {
     { text: "Здравствуйте, я", script: "latin" },
   ],
   intro: [
-    "Full-Stack Software Engineer. I build web and cross-platform mobile products with **React, React Native, Next.js and TypeScript**, backed by Node, REST APIs and serverless infrastructure on AWS and Firebase.",
-    "Three years at one product company — **promoted twice**, from intern to Software Engineer. Before that, two computing degrees in Moscow, in Russian.",
-    "I work in English, Sinhala and Russian, and I'm looking for a remote role with an international team.",
+    "Software Engineer building and shipping production web and mobile products with **TypeScript, React, React Native and Next.js**.",
+    "**3+ years of production experience** across frontend, mobile, APIs and cloud infrastructure — three years at one product company, **promoted twice** from intern to Software Engineer.",
+    "Looking for a remote role with an international product team.",
   ],
   pitch:
-    "Open to remote roles with international teams, and to relocation. Product companies working in TypeScript across web and mobile are the best fit — fintech, payments and e-commerce especially.",
+    "I'm open to remote roles with international product teams. I'm particularly interested in TypeScript-based products across web and mobile — especially fintech, payments and e-commerce.",
 } as const;
 
+/**
+ * Nav entries. "notes" is deliberately absent: nothing is published yet, and a
+ * section of unwritten articles reads worse to a recruiter than no section.
+ * Add it back alongside the first published note.
+ */
 export const sections = [
   { id: "work", label: "Featured work", index: "01" },
-  { id: "notes", label: "Notes", index: "02" },
-  { id: "experience", label: "Experience", index: "03" },
-  { id: "stack", label: "Stack", index: "04" },
-  { id: "background", label: "Background", index: "05" },
-  { id: "contact", label: "Contact", index: "06" },
+  { id: "experience", label: "Experience", index: "02" },
+  { id: "stack", label: "Stack", index: "03" },
+  { id: "background", label: "Background", index: "04" },
+  { id: "contact", label: "Contact", index: "05" },
 ] as const;
 
 export const languages = [
   { name: "Sinhala", level: "Native" },
-  { name: "English", level: "Professional working" },
-  { name: "Русский", level: "Professional working · 6 years in Russia" },
+  { name: "English", level: "Professional working proficiency" },
+  { name: "Русский", level: "Professional working proficiency · 6 years in Russia" },
 ] as const;
