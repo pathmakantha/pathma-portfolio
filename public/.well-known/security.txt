@@ -1,0 +1,7 @@
+# RFC 9116 security.txt — how to report a security issue with this site.
+# This is a static portfolio: no accounts, no forms, no API routes, no data
+# collection. Reports about the site itself are still welcome.
+
+Contact: mailto:pathmakantha@gmail.com
+Expires: 2027-09-20T00:00:00.000Z
+Preferred-Languages: en, si, ru
