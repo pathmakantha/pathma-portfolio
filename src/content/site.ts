@@ -49,6 +49,26 @@ export const site = {
   ],
   pitch:
     "I'm open to remote roles with international product teams. I'm particularly interested in TypeScript-based products across web and mobile — especially fintech, payments and e-commerce.",
+
+  /** The at-a-glance panel beside the hero. Everything a screener checks first. */
+  facts: [
+    { label: "Role", value: "Software Engineer, CodeScale" },
+    { label: "Based", value: "Sri Lanka · UTC+5:30" },
+    { label: "Builds", value: "Web · iOS · Android" },
+    { label: "Speaks", value: "Sinhala · English · Русский" },
+    { label: "Seeking", value: "Remote, international team" },
+  ],
+
+  /**
+   * The proof strip. Every figure here is countable from the rest of the site —
+   * no engagement numbers, no invented impact.
+   */
+  proof: [
+    { figure: "3 yrs", caption: "at one product company" },
+    { figure: "2", accent: "×", caption: "promoted, intern to engineer" },
+    { figure: "2", caption: "computing degrees, studied in Russian" },
+    { figure: "3", caption: "working languages" },
+  ],
 } as const;
 
 /**
@@ -57,15 +77,17 @@ export const site = {
  * Add it back alongside the first published note.
  */
 export const sections = [
-  { id: "work", label: "Featured work", index: "01" },
+  { id: "work", label: "Work", index: "01" },
   { id: "experience", label: "Experience", index: "02" },
   { id: "stack", label: "Stack", index: "03" },
   { id: "background", label: "Background", index: "04" },
   { id: "contact", label: "Contact", index: "05" },
 ] as const;
 
-export const languages = [
-  { name: "Sinhala", level: "Native" },
+export type Language = { name: string; level: string; lang?: string };
+
+export const languages: readonly Language[] = [
+  { name: "සිංහල", lang: "si", level: "Sinhala · Native" },
   { name: "English", level: "Professional working proficiency" },
-  { name: "Русский", level: "Professional working proficiency · 6 years in Russia" },
-] as const;
+  { name: "Русский", lang: "ru", level: "Professional working proficiency · 6 years in Russia" },
+];

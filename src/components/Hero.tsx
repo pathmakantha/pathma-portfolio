@@ -1,5 +1,4 @@
 import { site } from "@/content/site";
-import { Greeting } from "./Greeting";
 import { Arrow, GitHubIcon, LinkedInIcon, MailIcon } from "./icons";
 
 /** Renders **bold** spans in the intro copy without pulling in a markdown parser. */
@@ -19,66 +18,77 @@ function Emphasised({ text }: { text: string }) {
   );
 }
 
-const maskLine = "block overflow-hidden pb-[0.06em] [clip-path:inset(-6%_-30%_0_-2%)]";
-
 const secondaryCta =
-  "group inline-flex items-center gap-2 rounded-full border border-line-2 px-[18px] py-3.5 text-sm font-medium text-ink-2 transition-[transform,border-color,color] duration-200 ease-[cubic-bezier(.2,.8,.2,1)] hover:-translate-y-0.5 hover:border-btn-border-hover hover:text-ink";
+  "group inline-flex items-center gap-2 rounded-full border border-line-2 px-5 py-3.5 text-sm font-medium text-ink-2 transition-[transform,border-color,color] duration-200 ease-[cubic-bezier(.2,.8,.2,1)] hover:-translate-y-0.5 hover:border-btn-border-hover hover:text-ink";
 
 export function Hero() {
   return (
-    <header className="relative overflow-hidden border-b border-line bg-bg-2">
-      <div className="pointer-events-none absolute inset-0" aria-hidden>
-        <div className="orb" />
-        <div className="rules" />
-        <div className="grain" />
-      </div>
+    <section id="top" className="relative overflow-hidden border-b border-line bg-bg-2">
+      <div className="rules pointer-events-none" aria-hidden />
 
-      <div className="relative z-10 flex min-h-[clamp(560px,82vh,880px)] items-center pt-[clamp(120px,16vh,168px)] pb-[clamp(56px,9vh,92px)]">
-        <div className="mx-auto grid w-full max-w-[1180px] grid-cols-1 items-center gap-8 px-[var(--pad)] md:grid-cols-[minmax(0,1.4fr)_minmax(0,0.78fr)] md:gap-[clamp(28px,6vw,80px)]">
-          <div>
-            <Greeting />
-
-            <h1 className="text-[clamp(38px,6.2vw,80px)] leading-[0.98] font-semibold tracking-[-0.04em]">
-              <span className={maskLine}>
-                <span data-rise data-enter className="block font-bold" style={{ transitionDelay: "0.05s" }}>
-                  {site.first}
-                </span>
+      <div className="relative z-10 mx-auto flex w-full max-w-[1280px] flex-col gap-14 px-[var(--pad)] pt-[clamp(56px,9vw,88px)] pb-[clamp(48px,7vw,72px)]">
+        <div className="flex flex-col gap-5">
+          {/* All three greetings at once: the trilingual fact is the point, and
+              a rotation hides two thirds of it at any given moment. */}
+          <div
+            data-reveal
+            data-enter
+            style={{ transitionDelay: "0.04s" }}
+            className="flex flex-wrap items-center gap-x-7 gap-y-2.5 font-mono text-[12px] tracking-[0.04em] text-ink-2"
+          >
+            <span className="inline-flex items-center gap-2.5 rounded-full border border-line-2 bg-card px-3 py-[7px]">
+              <span
+                aria-hidden
+                className="h-[7px] w-[7px] rounded-full bg-live shadow-[0_0_0_4px_rgb(91_224_168/0.14)]"
+              />
+              {site.availability}
+            </span>
+            <span className="flex flex-wrap items-center gap-2">
+              Hi, I&apos;m
+              <span aria-hidden className="text-line-2">
+                /
               </span>
-              <span className={maskLine}>
-                <span
-                  data-rise
-                  data-enter
-                  className="block font-normal text-name-2"
-                  style={{ transitionDelay: "0.14s" }}
-                >
-                  {site.last}
-                </span>
+              <span lang="si" className="font-sinhala text-[13px]">
+                ආයුබෝවන්, මම
               </span>
-            </h1>
+              <span aria-hidden className="text-line-2">
+                /
+              </span>
+              <span lang="ru">Здравствуйте, я</span>
+            </span>
+          </div>
 
-            {/* Role stated plainly, directly under the name — the first fact a
-                recruiter needs and the one the old hero made them hunt for. */}
+          <h1
+            data-reveal
+            data-enter
+            style={{ transitionDelay: "0.1s" }}
+            className="text-[clamp(44px,10.5vw,160px)] leading-[0.9] font-bold tracking-[-0.05em] text-balance"
+          >
+            {site.first}
+            <br />
+            <span className="font-normal text-name-2">{site.last}</span>
+            <span className="text-accent">.</span>
+          </h1>
+        </div>
+
+        <div className="flex flex-wrap items-start gap-x-16 gap-y-10">
+          <div className="flex min-w-0 flex-[2_1_480px] flex-col gap-8">
             <p
               data-reveal
               data-enter
-              style={{ transitionDelay: "0.2s" }}
-              className="mt-5 text-[clamp(16px,1.9vw,19px)] font-medium tracking-[-0.02em] text-ink"
+              style={{ transitionDelay: "0.18s" }}
+              className="max-w-[36ch] text-[clamp(19px,2vw,26px)] leading-[1.4] tracking-[-0.015em] text-pretty text-ink-lead"
             >
-              {site.role}
-              <span className="text-muted"> · </span>
-              <span className="text-ink-2">React, React Native, TypeScript</span>
+              <Emphasised text={site.intro[0]} />
             </p>
 
             <p
               data-reveal
               data-enter
-              style={{ transitionDelay: "0.26s" }}
-              className="mt-4 mb-7 inline-flex items-center gap-2.5 text-[13px] text-ink-2"
+              style={{ transitionDelay: "0.24s" }}
+              className="max-w-[52ch] text-[15px] text-ink-2"
             >
-              <span className="relative h-[7px] w-[7px] shrink-0 rounded-full bg-live">
-                <span className="led-ring absolute -inset-1 rounded-full border border-live opacity-45" />
-              </span>
-              {site.availability} · {site.timezone}
+              <Emphasised text={site.intro[1]} />
             </p>
 
             {/* Recruiter-first order: the CV, then the code, then the profile,
@@ -86,14 +96,14 @@ export function Hero() {
             <div
               data-reveal
               data-enter
-              style={{ transitionDelay: "0.34s" }}
+              style={{ transitionDelay: "0.3s" }}
               className="flex flex-wrap gap-2.5"
             >
               <a
                 href={site.cv}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2.5 rounded-full bg-solid px-[22px] py-3.5 text-sm font-medium text-on-solid transition-[transform,background-color] duration-200 ease-[cubic-bezier(.2,.8,.2,1)] hover:-translate-y-0.5 hover:bg-solid-hover"
+                className="group inline-flex items-center gap-2.5 rounded-full bg-solid px-6 py-3.5 text-sm font-medium text-on-solid transition-[transform,background-color] duration-200 ease-[cubic-bezier(.2,.8,.2,1)] hover:-translate-y-0.5 hover:bg-solid-hover"
               >
                 View CV <Arrow />
               </a>
@@ -109,20 +119,29 @@ export function Hero() {
             </div>
           </div>
 
-          <div
+          {/* The screener's checklist, answered without scrolling. */}
+          <dl
             data-reveal
             data-enter
-            style={{ transitionDelay: "0.42s" }}
-            className="max-w-[46ch] text-[14.5px] text-ink-2"
+            style={{ transitionDelay: "0.36s" }}
+            className="m-0 flex min-w-0 flex-[1_1_320px] flex-col rounded-[14px] border border-line bg-card px-5 py-1.5"
           >
-            {site.intro.map((p, i) => (
-              <p key={i} className="mb-4 last:mb-0">
-                <Emphasised text={p} />
-              </p>
+            {site.facts.map((f, i) => (
+              <div
+                key={f.label}
+                className={`flex flex-wrap justify-between gap-x-4 gap-y-1 py-3.5 ${
+                  i < site.facts.length - 1 ? "border-b border-line" : ""
+                }`}
+              >
+                <dt className="pt-0.5 font-mono text-[11px] tracking-[0.06em] text-muted uppercase">
+                  {f.label}
+                </dt>
+                <dd className="m-0 text-sm sm:text-right">{f.value}</dd>
+              </div>
             ))}
-          </div>
+          </dl>
         </div>
       </div>
-    </header>
+    </section>
   );
 }

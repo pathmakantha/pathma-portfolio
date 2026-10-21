@@ -11,9 +11,13 @@ export function Notes() {
   if (publishedNotes.length === 0) return null;
 
   return (
-    <section id="notes" className="scroll-mt-21 border-b border-line py-[clamp(60px,9vw,110px)]">
-      <Shell>
-        <Heading title="Notes" sub="Writing up what I had to work out the hard way." />
+    <section id="notes" className="scroll-mt-20 border-b border-line">
+      <Shell className="py-[clamp(64px,8vw,104px)]">
+        <Heading
+          index="06"
+          eyebrow="Notes"
+          title="Writing up what I had to work out the hard way."
+        />
 
         <Reveal className="flex max-w-[760px] flex-col">
           {publishedNotes.map((n, i) => (

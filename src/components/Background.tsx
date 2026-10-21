@@ -3,12 +3,18 @@ import { languages } from "@/content/site";
 import { Heading, Shell } from "./Section";
 import { Reveal } from "./Reveal";
 
-function Rows({ entries }: { entries: readonly Entry[] }) {
+function Label({ children }: { children: string }) {
   return (
-    <Reveal>
+    <p className="pb-3.5 font-mono text-[11px] tracking-[0.06em] text-muted uppercase">{children}</p>
+  );
+}
+
+function EducationRows({ entries }: { entries: readonly Entry[] }) {
+  return (
+    <>
       {entries.map((e) => (
-        <div key={e.title} className="border-t border-line py-3.5 first:border-t-0 first:pt-0">
-          <h3 className="flex flex-wrap items-center gap-2 text-[14.5px] leading-snug font-medium">
+        <div key={e.title} className="flex flex-col gap-1 border-t border-line py-4.5">
+          <h3 className="flex flex-wrap items-center gap-2 text-[16px] font-medium">
             {e.title}
             {e.highlight && (
               <span className="rounded border border-accent/30 px-1.5 py-0.5 font-mono text-[9px] tracking-[0.1em] text-accent uppercase">
@@ -16,49 +22,86 @@ function Rows({ entries }: { entries: readonly Entry[] }) {
               </span>
             )}
           </h3>
-          <p className="mt-0.5 text-[13px] text-ink-2">{e.org}</p>
-          <p className="mt-1.5 font-mono text-[10.5px] text-muted">{e.detail}</p>
+          <p className="text-[13.5px] text-ink-2">{e.org}</p>
+          <p className="font-mono text-[11px] text-muted">{e.detail}</p>
         </div>
       ))}
-    </Reveal>
+    </>
+  );
+}
+
+function CertRows({ entries }: { entries: readonly Entry[] }) {
+  return (
+    <>
+      {entries.map((e) => (
+        <div
+          key={e.title}
+          className="flex flex-wrap justify-between gap-x-4 gap-y-1 border-t border-line py-4.5"
+        >
+          <div className="flex min-w-0 flex-col gap-1">
+            <h3 className="text-[16px] font-medium">{e.title}</h3>
+            <p className="text-[13.5px] text-ink-2">{e.org}</p>
+          </div>
+          <p className="pt-1 font-mono text-[11px] text-muted">{e.detail}</p>
+        </div>
+      ))}
+    </>
   );
 }
 
 export function Background() {
   return (
-    <section
-      id="background"
-      className="scroll-mt-21 border-b border-line py-[clamp(60px,9vw,110px)]"
-    >
-      <Shell className="grid grid-cols-1 items-start gap-[clamp(34px,5vw,64px)] lg:grid-cols-2">
-        <div>
-          <Heading
-            title="Education"
-            sub="Six years of computing education in Russia, including an M.Sc. from HSE University."
-          />
-          <Rows entries={publicEducation} />
-        </div>
+    <section id="background" className="scroll-mt-20 border-b border-line bg-bg-2">
+      <Shell className="py-[clamp(64px,8vw,104px)]">
+        <Heading
+          index="04"
+          eyebrow="Background"
+          title="Six years of computing education in Russia."
+          meta="HSE University · MADI"
+        />
 
-        <div>
-          <Heading title="Certifications" sub="Kept short — the ones that still say something." />
-          <Rows entries={certifications} />
+        <div className="grid grid-cols-1 items-start gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,320px)]">
+          <Reveal>
+            <Label>Education</Label>
+            <EducationRows entries={publicEducation} />
+          </Reveal>
 
-          <div className="mt-11">
-            <Heading title="Languages" sub="Three, all used in working life." />
-            <Reveal>
-              {languages.map((l) => (
-                <div
-                  key={l.name}
-                  className="flex flex-wrap items-baseline justify-between gap-x-3.5 gap-y-0.5 border-t border-line py-2.5 first:border-t-0 first:pt-0"
-                >
-                  <span className="text-sm font-medium">{l.name}</span>
-                  <span className="font-mono text-[10.5px] text-muted sm:text-right">
-                    {l.level}
-                  </span>
-                </div>
-              ))}
-            </Reveal>
-          </div>
+          <Reveal delay={0.07}>
+            <Label>Certifications</Label>
+            <CertRows entries={certifications} />
+          </Reveal>
+
+          <Reveal delay={0.14}>
+            <aside
+              aria-labelledby="lang-h"
+              className="flex flex-col gap-5 rounded-[14px] border border-line bg-bg p-6"
+            >
+              <div className="flex flex-col gap-1">
+                <h3 id="lang-h" className="text-[18px] font-semibold tracking-[-0.02em]">
+                  Languages
+                </h3>
+                <p className="text-[13px] text-ink-2">Three, all used in working life.</p>
+              </div>
+              <div className="flex flex-col">
+                {languages.map((l) => (
+                  <div
+                    key={l.name}
+                    className="flex flex-wrap items-baseline justify-between gap-x-3.5 gap-y-0.5 border-t border-line py-3.5"
+                  >
+                    <span
+                      className={`text-[19px] font-medium ${l.name === "සිංහල" ? "font-sinhala" : ""}`}
+                      {...(l.lang ? { lang: l.lang } : {})}
+                    >
+                      {l.name}
+                    </span>
+                    <span className="font-mono text-[10.5px] text-muted sm:text-right">
+                      {l.level}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </aside>
+          </Reveal>
         </div>
       </Shell>
     </section>

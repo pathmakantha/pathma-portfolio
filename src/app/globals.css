@@ -27,8 +27,13 @@
   /* text */
   --color-ink: #15151b;
   --color-ink-2: #55555f;
-  --color-muted: #83838e;
+  /* Larger secondary text (the hero lede) sits a step brighter than body
+     secondary, so it reads as a lead rather than a caption. */
+  --color-ink-lead: #3b3b46;
+  --color-muted: #70707c;
   --color-name-2: #6f6f7d;
+  /* Vertical rules behind the hero and contact blocks. */
+  --color-rule: rgb(21 21 27 / 0.08);
 
   /* accents */
   --color-accent: #5250d0;
@@ -81,8 +86,11 @@
 
     --color-ink: #f3f3f6;
     --color-ink-2: #9e9ea9;
-    --color-muted: #6b6b76;
+    --color-ink-lead: #c8c8d0;
+    /* Lifted from #6b6b76: small mono labels on near-black need 4.5:1. */
+    --color-muted: #8a8a95;
     --color-name-2: #d6d6de;
+    --color-rule: rgb(255 255 255 / 0.07);
 
     --color-accent: #8e8cf5;
     --color-accent-2: #c9c8ff;
@@ -123,8 +131,11 @@
 
   --color-ink: #f3f3f6;
   --color-ink-2: #9e9ea9;
-  --color-muted: #6b6b76;
+  --color-ink-lead: #c8c8d0;
+  /* Lifted from #6b6b76: small mono labels on near-black need 4.5:1. */
+  --color-muted: #8a8a95;
   --color-name-2: #d6d6de;
+  --color-rule: rgb(255 255 255 / 0.07);
 
   --color-accent: #8e8cf5;
   --color-accent-2: #c9c8ff;
@@ -257,13 +268,11 @@
 .rules {
   position: absolute;
   inset: 0;
-  opacity: 0.55;
   background-image: repeating-linear-gradient(
     90deg,
-    var(--color-line-2) 0 1px,
-    transparent 1px 92px
+    var(--color-rule) 0 1px,
+    transparent 1px 96px
   );
-  mask-image: linear-gradient(180deg, transparent, #000 18%, #000 64%, transparent);
 }
 
 .grain {
@@ -401,4 +410,33 @@
 }
 :root[data-theme="light"] .dark-icon {
   display: none;
+}
+
+/* ── stack depth meter: how far a tier has actually been taken ── */
+.meter {
+  display: flex;
+  gap: 3px;
+}
+.meter i {
+  display: block;
+  width: 18px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--color-line-2);
+}
+.meter i[data-on] {
+  background: var(--color-accent);
+}
+
+/* ── promotion bar: the fill grows across the three roles ── */
+.rung {
+  height: 3px;
+  border-radius: 3px;
+  background: var(--color-line);
+  overflow: hidden;
+}
+.rung span {
+  display: block;
+  height: 100%;
+  background: var(--color-accent);
 }
