@@ -275,6 +275,22 @@
   );
 }
 
+/* The horizontal counterpart, on a coarser rhythm. It rides at parallax depth
+   2 between the vertical rules (depth 1) and the facts panel (depth 3), so the
+   hero has three genuinely separate planes rather than two and a backdrop.
+   Faded out at the top so it never competes with the name. */
+.measure {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    0deg,
+    var(--color-rule) 0 1px,
+    transparent 1px 148px
+  );
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 42%, #000 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 42%, #000 100%);
+}
+
 .grain {
   position: absolute;
   inset: 0;
@@ -439,4 +455,118 @@
   display: block;
   height: 100%;
   background: var(--color-accent);
+}
+
+/* ═════════════════════════ scroll motion ═════════════════════════ */
+
+/* ── Lenis ── the few rules it needs; nothing else is imported, so there is
+   no stylesheet request and the CSP stays as it is. The `scroll-behavior`
+   override matters: the base rule above sets `smooth`, and the native smooth
+   scroller fighting Lenis produces a visible stutter. ── */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* ── SplitText ── `mask: "lines"` wraps every line in its own clipping box;
+   this is only the line itself, which has to be a block for yPercent to mean
+   anything. ── */
+.reveal-line {
+  display: block;
+  will-change: transform;
+}
+/* The mask clips to the line box, which cuts the tail off every g, y and p.
+   Padding extends the clip box; the matching negative margin keeps the line
+   spacing exactly where it was. The start offset in RevealText is set past
+   100% + this padding so nothing peeks before it plays. */
+.reveal-line-mask {
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
+
+/* ── pre-paint gate ──
+   Same contract as the reveal system above: the hidden state exists only
+   under html[data-anim], set by the blocking inline script and removed by its
+   own failsafe. GSAP owns these elements once it mounts; if it never does,
+   [data-anim-off] shows them. Only above-the-fold elements need this — the
+   rest are far enough down that GSAP has long since taken over.
+   ------------------------------------------------------------------- */
+[data-anim] [data-gsap] {
+  opacity: 0;
+}
+[data-anim-off] [data-gsap] {
+  opacity: 1 !important;
+  transform: none !important;
+  clip-path: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-anim] [data-gsap] {
+    opacity: 1;
+  }
+}
+
+/* ── section tone ──
+   One fixed layer behind the page, cross-faded by ToneEngine as the section
+   under the middle of the viewport changes. Until that mounts — or if it
+   never does — the second rule paints the bands the old way, so the page is
+   never flat. `data-tone-live` is what hands over.
+   ------------------------------------------------------------------- */
+.tone-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  pointer-events: none;
+  background: var(--color-bg-2);
+}
+html:not([data-tone-live]) [data-tone="2"] {
+  background: var(--color-bg-2);
+}
+
+/* ── frosted navigation ── */
+.frost {
+  background: var(--color-glass);
+  backdrop-filter: saturate(1.5) blur(14px);
+  -webkit-backdrop-filter: saturate(1.5) blur(14px);
+}
+
+/* The header slides out of the way on the way down and comes back on the way
+   up. Transform only, so it never costs a layout. */
+.site-header {
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.3s ease;
+  will-change: transform;
+}
+.site-header[data-hidden="true"] {
+  transform: translateY(-100%);
+}
+.site-header[data-compact="true"] {
+  border-color: var(--color-line-2);
+}
+/* Row height shrinks once the page has moved. */
+.header-row {
+  transition: padding 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .header-row {
+    transition: none;
+  }
+  .site-header[data-hidden="true"] {
+    transform: none;
+  }
 }

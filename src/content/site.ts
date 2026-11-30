@@ -78,10 +78,11 @@ export const site = {
  */
 export const sections = [
   { id: "work", label: "Work", index: "01" },
-  { id: "experience", label: "Experience", index: "02" },
-  { id: "stack", label: "Stack", index: "03" },
-  { id: "background", label: "Background", index: "04" },
-  { id: "contact", label: "Contact", index: "05" },
+  { id: "build", label: "Deep dive", index: "02" },
+  { id: "experience", label: "Experience", index: "03" },
+  { id: "stack", label: "Stack", index: "04" },
+  { id: "background", label: "Background", index: "05" },
+  { id: "contact", label: "Contact", index: "06" },
 ] as const;
 
 export type Language = { name: string; level: string; lang?: string };

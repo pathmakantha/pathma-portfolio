@@ -9,7 +9,7 @@ import { Reveal } from "./Reveal";
  */
 export function Proof() {
   return (
-    <section aria-label="At a glance" className="border-b border-line">
+    <section aria-label="At a glance" data-tone="1" className="border-b border-line">
       <Shell className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
         {site.proof.map((p, i) => (
           <Reveal key={p.caption} delay={Math.min(i, 4) * 0.06}>
