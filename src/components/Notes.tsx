@@ -11,10 +11,10 @@ export function Notes() {
   if (publishedNotes.length === 0) return null;
 
   return (
-    <section id="notes" className="scroll-mt-20 border-b border-line">
+    <section id="notes" data-tone="1" className="scroll-mt-20 border-b border-line">
       <Shell className="py-[clamp(64px,8vw,104px)]">
         <Heading
-          index="06"
+          index="07"
           eyebrow="Notes"
           title="Writing up what I had to work out the hard way."
         />

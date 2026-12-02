@@ -51,10 +51,10 @@ function CertRows({ entries }: { entries: readonly Entry[] }) {
 
 export function Background() {
   return (
-    <section id="background" className="scroll-mt-20 border-b border-line bg-bg-2">
+    <section id="background" data-tone="2" className="scroll-mt-20 border-b border-line">
       <Shell className="py-[clamp(64px,8vw,104px)]">
         <Heading
-          index="04"
+          index="05"
           eyebrow="Background"
           title="Six years of computing education in Russia."
           meta="HSE University · MADI"

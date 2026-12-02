@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { RevealEngine } from "@/components/RevealEngine";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { ToneEngine } from "@/components/motion/ToneEngine";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -157,8 +159,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
+        {/* One fixed layer the whole page shares; ToneEngine cross-fades it as
+            the section under the middle of the viewport changes. */}
+        <div className="tone-layer" data-tone-layer aria-hidden />
         {children}
         <RevealEngine />
+        <SmoothScroll />
+        <ToneEngine />
       </body>
     </html>
   );
