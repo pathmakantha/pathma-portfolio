@@ -18,8 +18,8 @@ import { REDUCED } from "@/lib/media";
  */
 export function SmoothScroll() {
   useEffect(() => {
-    const buildTarget =
-      window.location.hash === "#build" ? document.getElementById("build") : null;
+    const initialHash = window.location.hash;
+    const initialTarget = document.getElementById(initialHash.slice(1));
     const reduced = window.matchMedia(REDUCED).matches;
 
     const lenis = reduced ? null : new Lenis({
@@ -77,15 +77,15 @@ export function SmoothScroll() {
     let frame = 0;
     const onLoad = () => {
       if (!disposed && lenis) refresh();
-      if (!buildTarget) return;
+      if (!initialTarget) return;
       // The native fragment jump can run before pin spacers and fonts settle.
       // Resolve the section's final position after load and measurement.
       void document.fonts.ready.then(() => {
         if (disposed) return;
         frame = requestAnimationFrame(() => {
-          if (window.location.hash !== "#build") return;
+          if (window.location.hash !== initialHash) return;
           if (lenis) refresh();
-          buildTarget.scrollIntoView({ block: "start", behavior: "instant" });
+          initialTarget.scrollIntoView({ block: "start", behavior: "instant" });
           if (lenis) ScrollTrigger.update();
         });
       });

@@ -4,26 +4,13 @@ export type Project = {
   description: string;
   /** What he actually did — the line recruiters look for. */
   role?: string;
-  /** Short, scannable technical facts. Only verifiable ones belong here. */
-  highlights?: readonly string[];
   meta: string;
-  /** Academic / personal / professional context, stated plainly. */
   kind?: string;
   tags: readonly string[];
-  /** Public GitHub repo. Renders the ↗ and makes the card clickable. */
   repo?: string;
-  /** Live site or store listing, when there is one. */
+  /** Public demo or on-page case study. */
   href?: string;
-  /** Path under /public — see public/projects/README.md. */
-  image?: string;
-  /**
-   * This project's art is composed as a 16:9 picture and survives being cropped
-   * to a band, so it can carry the full-bleed frame at the top of Work. The
-   * three-up phone composites are not: they are built to bleed off the bottom
-   * edge of a card, and cropping them full-bleed leaves phone midriffs. Flag
-   * only art that was designed as a whole image. No flag, no frame.
-   */
-  wide?: boolean;
+  image?: { src: string; alt: string };
 
   /**
    * The three fields below drive the "How it's built" section only, and exist
@@ -45,37 +32,12 @@ export type Project = {
  */
 export const projects: readonly Project[] = [
   {
-    name: "CulturaLearn",
-    image: "/projects/culturalearn.png",
-    role: "Full-stack product engineer — mobile architecture, UI system and data model",
-    description:
-      "Designed and built a single React Native + Expo codebase serving two role-based experiences across 20+ screens. Owned the architecture throughout: typed Redux Toolkit state, file-based routing, role-guarded navigation and a tokenised design system, over a REST API and data model I designed. Learner side covers AI conversation practice, gamified quizzes and cultural scenarios; teacher side covers lesson planning, progress tracking and class analytics.",
-    highlights: ["20+ screens", "Two role-based experiences", "Typed Redux Toolkit state"],
-    meta: "iOS & Android",
-    kind: "Academic project",
-    tags: ["React Native", "Expo", "TypeScript", "Redux Toolkit", "Axios", "REST API"],
-    repo: "https://github.com/pathmakantha/CulturalLearn-Mobile",
-  },
-  {
-    name: "FitCheck",
-    image: "/projects/fitcheck.png",
-    wide: true,
-    role: "Solo build — product design, Chrome MV3 engineering, matching algorithm",
-    description:
-      "A Chrome extension that scores a CV against the job post in the current tab. Wrote a deterministic scoring engine that weights stated requirements above nice-to-haves, and dependency-free PDF/DOCX extraction that resolves subset-font CMaps, where naive parsers return unreadable glyphs. All processing is local: nothing is uploaded and there is no backend.",
-    highlights: ["Chrome MV3", "On-device processing", "~3ms scan in local benchmarks", "62 automated checks"],
-    meta: "2026 · Chrome extension",
-    kind: "Personal project",
-    tags: ["Chrome MV3", "JavaScript", "Algorithm design", "PDF/DOCX parsing", "Automated testing"],
-    repo: "https://github.com/pathmakantha/FitCheck",
-  },
-  {
     name: "AutoCare",
-    image: "/projects/autocare.png",
+    image: { src: "/projects/autocare.png", alt: "AutoCare garage, service log, and vehicle history on three phones" },
+    href: "#build",
     role: "Full-stack product engineer — mobile, API and data layer",
     description:
-      "Built the mobile client and the service behind it. Modelled vehicles, odometer readings and licence, insurance, emission and service expiry in PostgreSQL via Prisma, and derived HEALTHY / DUE SOON / URGENT state and reminders from that model rather than storing status. Expo client over an Express REST API with JWT auth and Firebase Admin for Google sign-in, plus a guest mode backed by local persistence.",
-    highlights: ["Monorepo: mobile + API", "Derived status model", "JWT + Firebase Admin auth"],
+      "Built an Expo client and Express API for vehicle maintenance. The app derives reminders and urgency from service records, readings, and expiry dates in PostgreSQL. Guest mode keeps records on the device.",
     meta: "2025 · Mobile + API",
     kind: "Personal project",
     tags: ["React Native", "TypeScript", "Express", "PostgreSQL", "Prisma", "REST API", "JWT"],
@@ -97,12 +59,33 @@ export const projects: readonly Project[] = [
     ],
   },
   {
+    name: "FitCheck",
+    image: { src: "/projects/fitcheck.webp", alt: "FitCheck job match results and local CV manager" },
+    role: "Solo build — product design, Chrome MV3 engineering, matching algorithm",
+    description:
+      "Built a Chrome extension that compares a CV against the current job posting entirely on-device. The deterministic matcher prioritizes stated requirements, and the dependency-free PDF/DOCX parser resolves subset-font maps so it can recover text from common exports.",
+    meta: "2026 · Chrome extension",
+    kind: "Personal project",
+    tags: ["Chrome MV3", "JavaScript", "Algorithm design", "PDF/DOCX parsing", "Automated testing"],
+    repo: "https://github.com/pathmakantha/FitCheck",
+  },
+  {
+    name: "CulturaLearn",
+    image: { src: "/projects/culturalearn.webp", alt: "CulturaLearn learner dashboard, teacher dashboard, and student engagement analytics" },
+    role: "Full-stack product engineer — mobile architecture, UI system and data model",
+    description:
+      "Designed a single Expo app for learners and teachers across 20+ screens. I built role-guarded navigation, typed Redux state, a shared design system, and the REST API and data model behind quizzes, lessons, and class analytics.",
+    meta: "iOS & Android",
+    kind: "Academic project",
+    tags: ["React Native", "Expo", "TypeScript", "Redux Toolkit", "Axios", "REST API"],
+    repo: "https://github.com/pathmakantha/CulturalLearn-Mobile",
+  },
+  {
     name: "Gogo",
-    image: "/projects/gogo.png",
+    image: { src: "/projects/gogo.png", alt: "Gogo trip planner screens showing destination discovery and itinerary planning" },
     role: "Mobile product engineer",
     description:
-      "A React Native trip planner that assembles a Sri Lanka itinerary around the traveller's budget. Built budget-driven setup with a live slider, a discover feed and a full auth flow including OTP verification, on native Firebase Authentication and Redux Toolkit. Wired i18next for localisation with English complete and five further languages scaffolded, on React Native's New Architecture.",
-    highlights: ["React Native New Architecture", "Multi-language via i18next", "OTP auth flow"],
+      "Built budget-based itinerary setup, destination discovery, and OTP sign-in for a Sri Lanka trip planner. The React Native app uses Firebase Authentication and i18next, with English implemented and five languages scaffolded.",
     meta: "iOS & Android",
     kind: "Personal project",
     tags: ["React Native", "TypeScript", "Redux Toolkit", "Firebase", "NativeWind", "i18next"],

@@ -30,7 +30,7 @@
   /* Larger secondary text (the hero lede) sits a step brighter than body
      secondary, so it reads as a lead rather than a caption. */
   --color-ink-lead: #3b3b46;
-  --color-muted: #70707c;
+  --color-muted: #62626e;
   --color-name-2: #6f6f7d;
   /* Vertical rules behind the hero and contact blocks. */
   --color-rule: rgb(21 21 27 / 0.08);
@@ -38,7 +38,7 @@
   /* accents */
   --color-accent: #5250d0;
   --color-accent-2: #3f3dae;
-  --color-live: #0d9668;
+  --color-live: #087451;
 
   /* solid button (inverted against the page) */
   --color-solid: #15151b;
@@ -61,12 +61,11 @@
   --color-orb-accent: rgb(82 80 208 / 0.14);
   --color-orb-faint: rgb(82 80 208 / 0.05);
   --color-grain: rgb(0 0 0 / 0.028);
-  --color-spot: rgb(82 80 208 / 0.09);
 
   /* type */
   --font-sans: var(--font-instrument), "Helvetica Neue", Arial, sans-serif;
   --font-mono: var(--font-dm-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-sinhala: var(--font-sinhala), var(--font-instrument), sans-serif;
+  --font-sinhala: var(--font-noto-sinhala), var(--font-instrument), sans-serif;
 }
 
 /* ── dark ── declared twice: once for the OS preference (unless the viewer
@@ -113,7 +112,6 @@
     --color-orb-accent: rgb(142 140 245 / 0.105);
     --color-orb-faint: rgb(255 255 255 / 0.04);
     --color-grain: rgb(255 255 255 / 0.035);
-    --color-spot: rgb(142 140 245 / 0.12);
   }
 }
 
@@ -158,7 +156,6 @@
   --color-orb-accent: rgb(142 140 245 / 0.105);
   --color-orb-faint: rgb(255 255 255 / 0.04);
   --color-grain: rgb(255 255 255 / 0.035);
-  --color-spot: rgb(142 140 245 / 0.12);
 }
 
 @layer base {
@@ -326,23 +323,6 @@
   to {
     transform: translateX(-50%);
   }
-}
-
-.spotlight::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.32s ease;
-  background: radial-gradient(
-    320px circle at var(--mx, 50%) var(--my, 50%),
-    var(--color-spot),
-    transparent 62%
-  );
-}
-.spotlight:hover::before {
-  opacity: 1;
 }
 
 .underline-grow {

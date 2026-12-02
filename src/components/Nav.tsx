@@ -153,7 +153,7 @@ export function Nav() {
         <div className="flex items-center gap-1.5">
           <ThemeToggle />
 
-          <Magnetic strength={0.22} className="hidden sm:inline-block">
+          <Magnetic strength={0.22} className="max-sm:hidden">
             <a
               href={`mailto:${site.email}`}
               className="group inline-flex items-center gap-2 rounded-full bg-solid px-5 py-3 text-sm font-medium text-on-solid transition-colors duration-200 hover:bg-solid-hover"
@@ -169,7 +169,7 @@ export function Nav() {
             aria-expanded={open}
             aria-controls="section-menu"
             aria-label={open ? "Close sections" : "Open sections"}
-            className="grid h-[38px] w-[38px] shrink-0 place-content-center gap-1 rounded-lg border border-line-2 transition-colors duration-200 hover:bg-hover xl:hidden"
+            className="grid h-11 w-11 shrink-0 place-content-center gap-1 rounded-lg border border-line-2 transition-colors duration-200 hover:bg-hover xl:hidden"
           >
             <span
               className={`block h-[1.5px] w-4 rounded bg-ink-2 transition-transform duration-300 ${open ? "translate-y-[2.75px] rotate-45" : ""}`}

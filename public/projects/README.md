@@ -1,13 +1,15 @@
-# Card images
+# Project images
 
-One 1920×1080 image per project, referenced from `src/content/projects.ts`.
+Selected Work uses real project captures, composed into card art and referenced
+by `src/content/projects.ts`. Next.js serves responsive variants.
 
-Phone-based projects are three-up composites on a **transparent** background,
-so the card surface shows through and the same file is correct in both the light
-and dark themes. FitCheck is its own designed 16:9 art, used as-is.
+- `culturalearn.webp` combines the learner home, teacher home, and analytics
+  screenshots from `CulturalLearn-Mobile/docs/screenshots`.
+- `fitcheck.webp` combines the job-match panel and CV manager from
+  `assets/projects/fitcheck/fitcheck4.png` and `fitcheck5.png`.
+- `autocare.png` and `gogo.png` use their existing phone captures.
+- `autocare/screen*.webp` are the individual full-size views linked from the
+  AutoCare case study.
 
-Sources live in `assets/projects/` (outside `public/`, so they aren't served).
-Regenerate from those rather than re-downloading from Upwork.
-
-A project with no `image` renders as a text card. That is a supported state —
-never add a stock or generated placeholder to fill the gap.
+Update the image description in `src/content/projects.ts` when changing the
+screens depicted.

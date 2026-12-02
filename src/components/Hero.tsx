@@ -160,7 +160,7 @@ export function Hero() {
             immediate
             delay={0.18}
             stagger={0.09}
-            className="text-[clamp(44px,10.5vw,160px)] leading-[0.9] font-bold tracking-[-0.05em] text-balance"
+            className="text-[clamp(38px,10.5vw,160px)] leading-[0.9] font-bold tracking-[-0.05em] text-balance"
           >
             {site.first}
             <br />
