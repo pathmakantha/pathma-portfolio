@@ -18,20 +18,24 @@ import { REDUCED } from "@/lib/media";
  */
 export function SmoothScroll() {
   useEffect(() => {
-    if (window.matchMedia(REDUCED).matches) return;
+    const buildTarget =
+      window.location.hash === "#build" ? document.getElementById("build") : null;
+    const reduced = window.matchMedia(REDUCED).matches;
 
-    const lenis = new Lenis({
+    const lenis = reduced ? null : new Lenis({
       duration: 1.05,
       smoothWheel: true,
       syncTouch: false,
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     });
 
-    lenis.on("scroll", ScrollTrigger.update);
+    lenis?.on("scroll", ScrollTrigger.update);
 
-    const tick = (time: number) => lenis.raf(time * 1000);
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
+    const tick = (time: number) => lenis?.raf(time * 1000);
+    if (lenis) {
+      gsap.ticker.add(tick);
+      gsap.ticker.lagSmoothing(0);
+    }
 
     /**
      * Same-page anchors. Left to the browser these jump instantly while Lenis
@@ -39,7 +43,7 @@ export function SmoothScroll() {
      * still moves to the target so keyboard users are not left behind.
      */
     const onClick = (e: MouseEvent) => {
-      if (e.defaultPrevented || e.button !== 0) return;
+      if (!lenis || e.defaultPrevented || e.button !== 0) return;
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
 
       const el = e.target as HTMLElement | null;
@@ -69,15 +73,39 @@ export function SmoothScroll() {
      * every one of those measurements. Re-measure once the fonts land.
      */
     const refresh = () => ScrollTrigger.refresh();
-    document.fonts.ready.then(refresh).catch(() => {});
-    window.addEventListener("load", refresh);
+    let disposed = false;
+    let frame = 0;
+    const onLoad = () => {
+      if (!disposed && lenis) refresh();
+      if (!buildTarget) return;
+      // The native fragment jump can run before pin spacers and fonts settle.
+      // Resolve the section's final position after load and measurement.
+      void document.fonts.ready.then(() => {
+        if (disposed) return;
+        frame = requestAnimationFrame(() => {
+          if (window.location.hash !== "#build") return;
+          if (lenis) refresh();
+          buildTarget.scrollIntoView({ block: "start", behavior: "instant" });
+          if (lenis) ScrollTrigger.update();
+        });
+      });
+    };
+    void document.fonts.ready.then(() => {
+      if (!disposed && lenis) refresh();
+    });
+    if (document.readyState === "complete") onLoad();
+    else window.addEventListener("load", onLoad, { once: true });
 
     return () => {
+      disposed = true;
+      cancelAnimationFrame(frame);
       document.removeEventListener("click", onClick);
-      window.removeEventListener("load", refresh);
-      gsap.ticker.remove(tick);
-      gsap.ticker.lagSmoothing(500, 33);
-      lenis.destroy();
+      window.removeEventListener("load", onLoad);
+      if (lenis) {
+        gsap.ticker.remove(tick);
+        gsap.ticker.lagSmoothing(500, 33);
+        lenis.destroy();
+      }
     };
   }, []);
 
