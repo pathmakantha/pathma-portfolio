@@ -16,6 +16,26 @@ export type Project = {
   href?: string;
   /** Path under /public — see public/projects/README.md. */
   image?: string;
+  /**
+   * This project's art is composed as a 16:9 picture and survives being cropped
+   * to a band, so it can carry the full-bleed frame at the top of Work. The
+   * three-up phone composites are not: they are built to bleed off the bottom
+   * edge of a card, and cropping them full-bleed leaves phone midriffs. Flag
+   * only art that was designed as a whole image. No flag, no frame.
+   */
+  wide?: boolean;
+
+  /**
+   * The three fields below drive the "How it's built" section only, and exist
+   * for the one project that section walks through. Everything in them must be
+   * readable off the repo or the description above — this is a demonstration
+   * of a real build, so an invented layer would make the whole section a lie.
+   */
+  architecture?: readonly { layer: string; detail: string }[];
+  /** States the data model derives rather than stores, least to most urgent. */
+  states?: readonly { label: string; tone: "ok" | "warn" | "urgent" }[];
+  /** Individual screenshots, used where the 3-up composite will not do. */
+  screens?: readonly { src: string; alt: string }[];
 };
 
 /**
@@ -39,6 +59,7 @@ export const projects: readonly Project[] = [
   {
     name: "FitCheck",
     image: "/projects/fitcheck.png",
+    wide: true,
     role: "Solo build — product design, Chrome MV3 engineering, matching algorithm",
     description:
       "A Chrome extension that scores a CV against the job post in the current tab. Wrote a deterministic scoring engine that weights stated requirements above nice-to-haves, and dependency-free PDF/DOCX extraction that resolves subset-font CMaps, where naive parsers return unreadable glyphs. All processing is local: nothing is uploaded and there is no backend.",
@@ -59,6 +80,21 @@ export const projects: readonly Project[] = [
     kind: "Personal project",
     tags: ["React Native", "TypeScript", "Express", "PostgreSQL", "Prisma", "REST API", "JWT"],
     repo: "https://github.com/pathmakantha/autocare-workspace",
+    architecture: [
+      { layer: "Expo client", detail: "React Native · TypeScript · local persistence for guest mode" },
+      { layer: "Express REST API", detail: "JWT auth · Firebase Admin for Google sign-in" },
+      { layer: "PostgreSQL via Prisma", detail: "Vehicles · odometer readings · licence, insurance, emission and service expiry" },
+    ],
+    states: [
+      { label: "HEALTHY", tone: "ok" },
+      { label: "DUE SOON", tone: "warn" },
+      { label: "URGENT", tone: "urgent" },
+    ],
+    screens: [
+      { src: "/projects/autocare/screen1.webp", alt: "Garage home screen: vehicle cards with service status, an oil-change alert and recent activity" },
+      { src: "/projects/autocare/screen2.webp", alt: "Log Service form: vehicle, service type, date, odometer reading, cost, shop and notes" },
+      { src: "/projects/autocare/screen3.webp", alt: "Vehicle detail: total mileage, spend and a dated service timeline" },
+    ],
   },
   {
     name: "Gogo",

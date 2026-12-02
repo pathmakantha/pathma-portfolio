@@ -2,6 +2,7 @@ import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
 import { Proof } from "@/components/Proof";
 import { Work } from "@/components/Work";
+import { Assemble } from "@/components/Assemble";
 import { Notes } from "@/components/Notes";
 import { Experience } from "@/components/Experience";
 import { Stack } from "@/components/Stack";
@@ -23,6 +24,7 @@ export default function Home() {
         <Hero />
         <Proof />
         <Work />
+        <Assemble />
         <Notes />
         <Experience />
         <Stack />

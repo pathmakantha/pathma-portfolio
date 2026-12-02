@@ -19,3 +19,7 @@ npm-debug.log*
 next-env.d.ts
 tsconfig.tsbuildinfo
 .preview/
+
+# Local QA dumps (built site packaged for headless screenshots)
+_qa/
+_qa*.tgz

@@ -3,6 +3,8 @@ import { earlier, projects, type Project } from "@/content/projects";
 import { Heading, Shell } from "./Section";
 import { Reveal } from "./Reveal";
 import { SpotlightCard } from "./SpotlightCard";
+import { ExpandMedia } from "./motion/ExpandMedia";
+import { HorizontalGallery } from "./motion/HorizontalGallery";
 import { Arrow } from "./icons";
 
 function Chips({ items, tone = "tag" }: { items: readonly string[]; tone?: "tag" | "fact" }) {
@@ -46,116 +48,92 @@ function Title({ project, className }: { project: Project; className: string }) 
   );
 }
 
-/** The lead project gets the room to be read rather than skimmed. */
-function FeaturedCard({ project, index }: { project: Project; index: string }) {
+/**
+ * One card per project, all four the same size and all carrying the same
+ * depth of detail. The rail they sit in scrolls sideways under a pin on
+ * desktop and swipes natively everywhere else — see HorizontalGallery.
+ */
+function ProjectCard({ project, index }: { project: Project; index: string }) {
   return (
-    <SpotlightCard padded>
-      <div className="relative z-10 flex flex-wrap items-stretch gap-x-12 gap-y-8">
-        <div className="flex min-w-0 flex-[1_1_340px] flex-col justify-between gap-7">
-          <div className="flex flex-col gap-3.5">
-            <p className="flex items-center gap-3 font-mono text-[11px] tracking-[0.06em] text-muted">
-              <span>{index}</span>
-              <span aria-hidden className="h-px w-6 bg-line-2" />
-              <span className="uppercase">
-                Featured{project.kind ? ` · ${project.kind}` : ""}
-              </span>
-            </p>
+    <div
+      data-h-card
+      className="group w-[82vw] max-w-[520px] shrink-0 snap-start sm:w-[62vw] lg:w-[520px]"
+    >
+      <SpotlightCard padded>
+        <div className="relative z-10 flex h-full flex-col gap-5">
+          <p className="flex items-center gap-3 font-mono text-[11px] tracking-[0.06em] text-muted">
+            <span>{index}</span>
+            <span aria-hidden className="h-px w-6 bg-line-2" />
+            <span className="uppercase">{project.kind ?? project.meta}</span>
+          </p>
+
+          {project.image && (
+            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-line bg-bg-2">
+              <Image
+                src={project.image}
+                alt={`${project.name} interface`}
+                fill
+                sizes="(max-width: 640px) 82vw, (max-width: 1023px) 62vw, 520px"
+                className="object-cover motion-safe:transition-transform motion-safe:duration-[600ms] motion-safe:ease-out group-hover:scale-[1.045]"
+                priority={index === "01"}
+              />
+            </div>
+          )}
+
+          <div className="flex flex-col gap-2.5">
             <Title
               project={project}
-              className="text-[clamp(28px,3.4vw,44px)] leading-none font-semibold tracking-[-0.035em]"
+              className="text-[clamp(22px,2.4vw,30px)] leading-none font-semibold tracking-[-0.03em]"
             />
             {project.role && (
-              <p className="font-mono text-[11.5px] tracking-[0.02em] text-accent">{project.role}</p>
+              <p className="font-mono text-[11px] tracking-[0.02em] text-accent">{project.role}</p>
             )}
-            <p className="max-w-[46ch] text-[15px] text-pretty text-ink-2">{project.description}</p>
-            {project.highlights && <Chips items={project.highlights} tone="fact" />}
+            <p className="text-[13.5px] text-pretty text-ink-2">{project.description}</p>
           </div>
-          <Chips items={project.tags} />
-        </div>
 
-        {project.image && (
-          <div className="relative min-h-[260px] min-w-0 flex-[1.3_1_380px] overflow-hidden rounded-xl border border-line bg-bg-2">
-            <Image
-              src={project.image}
-              alt={`${project.name} interface`}
-              fill
-              sizes="(max-width: 900px) 100vw, 640px"
-              className="object-cover"
-              priority
-            />
+          {project.highlights && <Chips items={project.highlights} tone="fact" />}
+          <div className="mt-auto pt-1">
+            <Chips items={project.tags} />
           </div>
-        )}
-      </div>
-    </SpotlightCard>
-  );
-}
-
-function GridCard({ project, index }: { project: Project; index: string }) {
-  return (
-    <SpotlightCard>
-      {project.image && (
-        <div className="relative z-10 mb-4 aspect-[16/9] w-full overflow-hidden rounded-lg border border-line bg-bg-2">
-          <Image
-            src={project.image}
-            alt={`${project.name} interface`}
-            fill
-            sizes="(max-width: 900px) 100vw, 420px"
-            className="object-cover"
-          />
         </div>
-      )}
-      <div className="relative z-10 flex items-center justify-between gap-3 font-mono text-[11px] tracking-[0.06em] text-muted">
-        <span>{index}</span>
-        <span className="uppercase">{project.kind ?? project.meta}</span>
-      </div>
-      <Title
-        project={project}
-        className="relative z-10 mt-2.5 text-[20px] font-semibold tracking-[-0.02em]"
-      />
-      {project.role && (
-        <p className="relative z-10 mt-1.5 font-mono text-[10.5px] text-accent">{project.role}</p>
-      )}
-      <p className="relative z-10 mt-2 grow text-[13.5px] text-ink-2">{project.description}</p>
-      {project.highlights && (
-        <div className="mt-3">
-          <Chips items={project.highlights} tone="fact" />
-        </div>
-      )}
-      <div className="mt-3">
-        <Chips items={project.tags} />
-      </div>
-    </SpotlightCard>
+      </SpotlightCard>
+    </div>
   );
 }
 
 export function Work() {
-  const [lead, ...rest] = projects;
+  // Only art composed as a whole 16:9 picture can carry the full-bleed frame.
+  const lead = projects.find((p) => p.wide && p.image);
 
   return (
-    <section id="work" className="scroll-mt-20 border-b border-line">
-      <Shell className="py-[clamp(64px,8vw,104px)]">
+    <section id="work" data-tone="1" className="scroll-mt-20 border-b border-line">
+      <Shell className="pt-[clamp(64px,8vw,104px)]">
         <Heading
           index="01"
           eyebrow="Selected work"
           title="Things I've built, end to end."
           meta={`${projects.length + earlier.length} projects · 2019 — now`}
         />
+      </Shell>
 
-        <div className="flex flex-col gap-3.5">
-          {lead && (
-            <Reveal>
-              <FeaturedCard project={lead} index="01" />
-            </Reveal>
-          )}
-
-          <div className="grid grid-cols-1 gap-3.5 md:grid-cols-3">
-            {rest.map((p, i) => (
-              <Reveal key={p.name} delay={Math.min(i, 4) * 0.07}>
-                <GridCard project={p} index={String(i + 2).padStart(2, "0")} />
-              </Reveal>
-            ))}
-          </div>
+      {/* The frame opens on the lead project as you scroll into the section.
+          Full width, so it has to sit outside the Shell. */}
+      {lead?.image && (
+        <div className="mb-[clamp(48px,6vw,80px)]">
+          <ExpandMedia
+            src={lead.image}
+            alt={`${lead.name} interface`}
+            caption={`${lead.name} — ${lead.kind ?? lead.meta}`}
+          />
         </div>
+      )}
+
+      <Shell className="pb-[clamp(64px,8vw,104px)]">
+        <HorizontalGallery label="Selected projects">
+          {projects.map((p, i) => (
+            <ProjectCard key={p.name} project={p} index={String(i + 1).padStart(2, "0")} />
+          ))}
+        </HorizontalGallery>
 
         <div className="mt-14">
           <Reveal className="mb-6">

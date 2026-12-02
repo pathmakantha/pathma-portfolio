@@ -23,10 +23,10 @@ function Meter({ depth, label }: { depth: number; label: string }) {
 
 export function Stack() {
   return (
-    <section id="stack" className="scroll-mt-20 border-b border-line">
+    <section id="stack" data-tone="1" className="scroll-mt-20 border-b border-line">
       <Shell className="py-[clamp(64px,8vw,104px)]">
         <Heading
-          index="03"
+          index="04"
           eyebrow="Stack"
           title="Grouped by how far I've actually taken each one."
         />
