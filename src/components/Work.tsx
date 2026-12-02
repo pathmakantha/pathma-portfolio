@@ -109,7 +109,7 @@ export function Work() {
     <section id="work" data-tone="1" className="scroll-mt-20 border-b border-line">
       <Shell className="pt-[clamp(64px,8vw,104px)]">
         <Heading
-          index="01"
+          index="02"
           eyebrow="Selected work"
           title="Things I've built, end to end."
           meta={`${projects.length + earlier.length} projects · 2019 — now`}

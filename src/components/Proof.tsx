@@ -10,10 +10,10 @@ import { Reveal } from "./Reveal";
 export function Proof() {
   return (
     <section aria-label="At a glance" data-tone="1" className="border-b border-line">
-      <Shell className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+      <Shell className="grid grid-cols-2 gap-x-4 lg:grid-cols-4">
         {site.proof.map((p, i) => (
           <Reveal key={p.caption} delay={Math.min(i, 4) * 0.06}>
-            <div className="flex flex-col gap-1.5 py-8 pr-6">
+            <div className="flex flex-col gap-1.5 py-4 lg:py-8">
               <span className="text-[clamp(36px,4vw,48px)] leading-none font-semibold tracking-[-0.04em]">
                 {p.figure}
                 {"accent" in p && <span className="text-accent">{p.accent}</span>}

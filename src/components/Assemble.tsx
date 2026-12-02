@@ -36,6 +36,10 @@ export function Assemble() {
       const el = root.current;
       if (!el) return;
 
+      // An incoming deep link opens the finished case study. A timeline
+      // scrubbed from zero would hide the content at the anchor.
+      if (window.location.hash === "#build") return;
+
       const q = gsap.utils.selector(el);
       const steps = (name: string) => q(`[data-step="${name}"]`);
       const mm = gsap.matchMedia();
@@ -159,7 +163,7 @@ export function Assemble() {
           <div className="flex flex-col gap-7">
             <div data-step="title" className="flex flex-col gap-3">
               <p className="font-mono text-[12px] tracking-[0.06em] text-accent">
-                02 — HOW IT&apos;S BUILT
+                03 — HOW IT&apos;S BUILT
               </p>
               <h2 className="text-[clamp(30px,4vw,52px)] leading-[1.02] font-semibold tracking-[-0.04em]">
                 {build.name}, layer by layer.
