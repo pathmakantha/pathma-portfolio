@@ -20,22 +20,34 @@ export function SmoothScroll() {
   useEffect(() => {
     const initialHash = window.location.hash;
     const initialTarget = document.getElementById(initialHash.slice(1));
-    const reduced = window.matchMedia(REDUCED).matches;
-
-    const lenis = reduced ? null : new Lenis({
-      duration: 1.05,
-      smoothWheel: true,
-      syncTouch: false,
-      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-    });
-
-    lenis?.on("scroll", ScrollTrigger.update);
-
+    const reducedMotion = window.matchMedia(REDUCED);
+    let lenis: Lenis | null = null;
     const tick = (time: number) => lenis?.raf(time * 1000);
-    if (lenis) {
+    const stopSmoothing = () => {
+      if (!lenis) return;
+      gsap.ticker.remove(tick);
+      gsap.ticker.lagSmoothing(500, 33);
+      lenis.destroy();
+      lenis = null;
+    };
+    const syncMotion = () => {
+      if (reducedMotion.matches) {
+        stopSmoothing();
+        return;
+      }
+      if (lenis) return;
+      lenis = new Lenis({
+        duration: 1.05,
+        smoothWheel: true,
+        syncTouch: false,
+        easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      });
+      lenis.on("scroll", ScrollTrigger.update);
       gsap.ticker.add(tick);
       gsap.ticker.lagSmoothing(0);
-    }
+    };
+    syncMotion();
+    reducedMotion.addEventListener("change", syncMotion);
 
     /**
      * Same-page anchors. Left to the browser these jump instantly while Lenis
@@ -101,11 +113,8 @@ export function SmoothScroll() {
       cancelAnimationFrame(frame);
       document.removeEventListener("click", onClick);
       window.removeEventListener("load", onLoad);
-      if (lenis) {
-        gsap.ticker.remove(tick);
-        gsap.ticker.lagSmoothing(500, 33);
-        lenis.destroy();
-      }
+      reducedMotion.removeEventListener("change", syncMotion);
+      stopSmoothing();
     };
   }, []);
 

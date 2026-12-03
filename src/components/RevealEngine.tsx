@@ -3,20 +3,14 @@
 import { useEffect } from "react";
 
 /**
- * The only piece of JavaScript the page needs in order to animate.
- *
- * Elements ship from the server with no inline styles; the hidden state comes
- * from CSS gated on `html[data-anim]`. This component plays the hero entrance,
- * observes everything else, and marks itself ready so the inline failsafe in
- * layout.tsx stands down.
+ * Handles the CSS entrance reveals. The failsafe remains armed until
+ * observation is set up.
  */
 export function RevealEngine() {
   useEffect(() => {
     const root = document.documentElement;
-    root.setAttribute("data-anim-ready", "");
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      root.removeAttribute("data-anim");
+    if (!("IntersectionObserver" in window)) {
+      root.setAttribute("data-anim-off", "");
       return;
     }
 
@@ -35,12 +29,13 @@ export function RevealEngine() {
           observer.unobserve(entry.target);
         }
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.05 },
+      { rootMargin: "0px 0px -5% 0px", threshold: 0.01 },
     );
 
     document
       .querySelectorAll("[data-reveal]:not([data-enter]), [data-rise]:not([data-enter])")
       .forEach((el) => observer.observe(el));
+    root.setAttribute("data-anim-ready", "");
 
     return () => {
       cancelAnimationFrame(raf);

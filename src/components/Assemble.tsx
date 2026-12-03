@@ -3,6 +3,7 @@ import { projects } from "@/content/projects";
 import { Shell } from "./Section";
 import { Arrow } from "./icons";
 import { Magnetic } from "./motion/Magnetic";
+import { Reveal } from "./Reveal";
 
 export function Assemble() {
   const build = projects.find((project) => project.architecture && project.states && project.screens);
@@ -97,23 +98,25 @@ export function Assemble() {
           </div>
 
           <ul aria-label="AutoCare screenshots" className="m-0 grid grid-cols-3 items-start gap-2 p-0 sm:gap-4">
-            {build.screens.map((screen) => (
+            {build.screens.map((screen, index) => (
               <li key={screen.src} className="min-w-0">
-                <a
-                  href={screen.src}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Open full-size screenshot: ${screen.alt} (opens in a new tab)`}
-                  className="relative block aspect-[780/1688] overflow-hidden rounded-xl border border-line-2 bg-card hover:border-accent"
-                >
-                  <Image
-                    src={screen.src}
-                    alt={screen.alt}
-                    fill
-                    sizes="(min-width: 1280px) 172px, (min-width: 1024px) 15vw, 30vw"
-                    className="object-cover"
-                  />
-                </a>
+                <Reveal delay={index * 0.08}>
+                  <a
+                    href={screen.src}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open full-size screenshot: ${screen.alt} (opens in a new tab)`}
+                    className="relative block aspect-[780/1688] overflow-hidden rounded-xl border border-line-2 bg-card hover:border-accent"
+                  >
+                    <Image
+                      src={screen.src}
+                      alt={screen.alt}
+                      fill
+                      sizes="(min-width: 1280px) 172px, (min-width: 1024px) 15vw, 30vw"
+                      className="object-cover"
+                    />
+                  </a>
+                </Reveal>
               </li>
             ))}
           </ul>

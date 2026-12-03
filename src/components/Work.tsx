@@ -6,15 +6,15 @@ import { Arrow } from "./icons";
 
 function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="flex min-w-0 flex-col overflow-hidden rounded-[18px] border border-line bg-card">
+    <article className="flex min-w-0 flex-1 flex-col overflow-clip rounded-[18px] border border-line bg-card">
       {project.image && (
-        <div className="relative aspect-[16/9] border-b border-line bg-bg-2">
+        <div className="relative aspect-[16/9] overflow-clip border-b border-line bg-bg-2">
           <Image
             src={project.image.src}
             alt={project.image.alt}
             fill
             sizes="(min-width: 1280px) 588px, (min-width: 768px) 46vw, 92vw"
-            className="object-contain"
+            className="project-image-motion object-contain"
           />
         </div>
       )}
@@ -77,7 +77,11 @@ export function Work() {
         />
 
         <div className="grid gap-4 md:grid-cols-2 lg:gap-6">
-          {projects.map((project) => <ProjectCard key={project.name} project={project} />)}
+          {projects.map((project, index) => (
+            <Reveal key={project.name} delay={index % 2 === 0 ? 0 : 0.07} className="flex min-w-0">
+              <ProjectCard project={project} />
+            </Reveal>
+          ))}
         </div>
 
         <div className="mt-14">

@@ -26,7 +26,7 @@ export function Experience() {
               <article
                 key={role.title}
                 data-stack-card
-                className={`flex flex-col gap-5 rounded-[18px] border p-[clamp(22px,3vw,40px)] lg:sticky lg:mb-[20vh] lg:min-h-[320px] lg:last:mb-0 ${
+                className={`flex flex-col gap-5 rounded-[18px] border p-[clamp(22px,3vw,40px)] motion-safe:lg:sticky motion-safe:lg:mb-[20vh] motion-safe:lg:min-h-[320px] motion-safe:lg:last:mb-0 ${
                   current ? "border-line-2 bg-card" : "border-line bg-bg"
                 }`}
                 /* Each card sticks a little lower than the one before, so the
