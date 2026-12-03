@@ -26,11 +26,38 @@ export type Project = {
 };
 
 /**
- * Featured work. Copy is condensed from Pathma's own Upwork descriptions and
- * verified against the repos; do not embellish it, and do not add metrics that
- * are not measurable from the source.
+ * Featured work. Verify contributions against source history and describe the
+ * scope of each contribution, especially on collaborative projects.
  */
 export const projects: readonly Project[] = [
+  {
+    name: "Nexus12 Campus",
+    image: {
+      src: "/projects/nexus12-campus.webp",
+      alt: "Nexus12 Campus landing page with English and Sinhala options and links to student classes",
+    },
+    href: "https://nexus12campus.lk/",
+    role: "Student portal and admin tooling contributor",
+    description:
+      "Implemented English and Sinhala landing routes and their prerendered pages for an A/L learning portal. In the admin console, moved student search and pagination to the server so filters can cover the full roster.",
+    meta: "2026 · Student and admin web apps",
+    kind: "Collaborative project",
+    tags: ["React", "TypeScript", "Supabase", "i18n", "Server-side pagination"],
+  },
+  {
+    name: "SP Tours",
+    image: {
+      src: "/projects/sp-tours.webp",
+      alt: "French SP Tours homepage with a Sigiriya photo and navigation to tours and the itinerary planner",
+    },
+    role: "Web redesign and itinerary planner contributor",
+    description:
+      "Implemented the redesigned home, tours, about, and destination pages for a Sri Lanka travel site. Built a quick-start form that carries trip length, interests, and group size into the itinerary planner across five supported locales.",
+    meta: "2026 · Travel web app",
+    kind: "Web project",
+    tags: ["Next.js", "React", "TypeScript", "next-intl", "Tailwind CSS"],
+    repo: "https://github.com/pathmakantha/SP-Tours",
+  },
   {
     name: "AutoCare",
     image: { src: "/projects/autocare.png", alt: "AutoCare garage, service log, and vehicle history on three phones" },
