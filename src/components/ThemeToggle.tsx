@@ -62,7 +62,7 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label={label}
       title={label}
-      className="grid h-[34px] w-[34px] shrink-0 place-content-center rounded-full border border-transparent text-ink-2 transition-colors duration-200 hover:border-line-2 hover:bg-hover hover:text-ink"
+      className="grid h-11 w-11 shrink-0 place-content-center rounded-full border border-transparent text-ink-2 transition-colors duration-200 hover:border-line-2 hover:bg-hover hover:text-ink"
     >
       {/* Both glyphs ship and CSS picks one, so the icon is correct in the
           blocking script's theme even before this component hydrates. */}

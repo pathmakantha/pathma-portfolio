@@ -43,8 +43,8 @@ export const site = {
     { text: "Здравствуйте, я", script: "latin" },
   ],
   intro: [
-    "Software Engineer building and shipping production web and mobile products with **TypeScript, React, React Native and Next.js**.",
-    "**3+ years of production experience** across frontend, mobile, APIs and cloud infrastructure — three years at one product company, **promoted twice** from intern to Software Engineer.",
+    "**Software Engineer at CodeScale**, shipping production web, iOS and Android features with TypeScript, React and React Native.",
+    "**Promoted twice** from intern to Software Engineer. Built a shared React component library and migrated application server state to React Query.",
     "Looking for a remote role with an international product team.",
   ],
   pitch:
@@ -77,9 +77,9 @@ export const site = {
  * Add it back alongside the first published note.
  */
 export const sections = [
-  { id: "work", label: "Work", index: "01" },
-  { id: "build", label: "Deep dive", index: "02" },
-  { id: "experience", label: "Experience", index: "03" },
+  { id: "experience", label: "Experience", index: "01" },
+  { id: "work", label: "Work", index: "02" },
+  { id: "build", label: "Deep dive", index: "03" },
   { id: "stack", label: "Stack", index: "04" },
   { id: "background", label: "Background", index: "05" },
   { id: "contact", label: "Contact", index: "06" },

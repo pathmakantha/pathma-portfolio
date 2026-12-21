@@ -27,6 +27,7 @@ const dmMono = localFont({
   ],
   display: "swap",
   variable: "--font-dm-mono",
+  preload: false,
   fallback: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
 });
 
@@ -35,7 +36,7 @@ const sinhala = localFont({
   weight: "400 700",
   style: "normal",
   display: "swap",
-  variable: "--font-sinhala",
+  variable: "--font-noto-sinhala",
   fallback: ["sans-serif"],
 });
 

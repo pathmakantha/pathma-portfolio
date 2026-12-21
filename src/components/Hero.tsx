@@ -124,7 +124,7 @@ export function Hero() {
         <div className="measure absolute inset-0" />
       </Parallax>
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[1280px] flex-col gap-14 px-[var(--pad)] pt-[clamp(56px,9vw,88px)] pb-[clamp(48px,7vw,72px)]">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1280px] flex-col gap-8 px-[var(--pad)] pt-10 pb-9 lg:gap-12 lg:pt-[clamp(56px,9vw,88px)] lg:pb-16">
         <div className="flex flex-col gap-5">
           {/* All three greetings at once: the trilingual fact is the point, and
               a rotation hides two thirds of it at any given moment. */}
@@ -160,7 +160,7 @@ export function Hero() {
             immediate
             delay={0.18}
             stagger={0.09}
-            className="text-[clamp(44px,10.5vw,160px)] leading-[0.9] font-bold tracking-[-0.05em] text-balance"
+            className="text-[clamp(38px,10.5vw,160px)] leading-[0.9] font-bold tracking-[-0.05em] text-balance"
           >
             {site.first}
             <br />
@@ -170,7 +170,7 @@ export function Hero() {
         </div>
 
         <div className="flex flex-wrap items-start gap-x-16 gap-y-10">
-          <div className="flex min-w-0 flex-[2_1_480px] flex-col gap-8">
+          <div className="flex min-w-0 flex-[2_1_480px] flex-col gap-5 lg:gap-7">
             <RevealText
               as="p"
               immediate

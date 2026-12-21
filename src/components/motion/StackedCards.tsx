@@ -70,7 +70,7 @@ export function StackedCards({ children }: { children: ReactNode }) {
   return (
     // Flex on phones, block on desktop: a sticky flex item is stretched to its
     // flex line and so has nothing to stick within — it simply never sticks.
-    <div ref={root} data-stack className="flex flex-col gap-4 lg:block">
+    <div ref={root} data-stack className="flex flex-col gap-4 motion-safe:lg:block">
       {children}
     </div>
   );
