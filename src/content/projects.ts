@@ -33,7 +33,7 @@ export const projects: readonly Project[] = [
   {
     name: "Nexus12 Campus",
     image: {
-      src: "/projects/nexus12-campus.webp",
+      src: "/projects/nexus12-campus-current.webp",
       alt: "Nexus12 Campus landing page with English and Sinhala options and links to student classes",
     },
     href: "https://nexus12campus.lk/",
@@ -47,8 +47,8 @@ export const projects: readonly Project[] = [
   {
     name: "SP Tours",
     image: {
-      src: "/projects/sp-tours.webp",
-      alt: "French SP Tours homepage with a Sigiriya photo and navigation to tours and the itinerary planner",
+      src: "/projects/sp-tours-current.webp",
+      alt: "SP Tours homepage with Sigiriya photography and links to tours and trip planning",
     },
     role: "Web redesign and itinerary planner contributor",
     description:
@@ -59,13 +59,13 @@ export const projects: readonly Project[] = [
     repo: "https://github.com/pathmakantha/SP-Tours",
   },
   {
-    name: "AutoCare",
-    image: { src: "/projects/autocare.png", alt: "AutoCare garage, service log, and vehicle history on three phones" },
+    name: "RiyaLog",
+    image: { src: "/projects/riyalog/dashboard.webp", alt: "RiyaLog dashboard with a demo vehicle, service reminders, and recorded expenses" },
     href: "#build",
     role: "Full-stack product engineer — mobile, API and data layer",
     description:
-      "Built an Expo client and Express API for vehicle maintenance. The app derives reminders and urgency from service records, readings, and expiry dates in PostgreSQL. Guest mode keeps records on the device.",
-    meta: "2025 · Mobile + API",
+      "Built a vehicle-maintenance app for tracking service history, renewals, and running costs. The Expo client and Express API derive reminders from service records, mileage, and expiry dates in PostgreSQL. Guest mode keeps records on the device.",
+    meta: "Mobile, web & API",
     kind: "Personal project",
     tags: ["React Native", "TypeScript", "Express", "PostgreSQL", "Prisma", "REST API", "JWT"],
     repo: "https://github.com/pathmakantha/autocare-workspace",
@@ -80,9 +80,9 @@ export const projects: readonly Project[] = [
       { label: "URGENT", tone: "urgent" },
     ],
     screens: [
-      { src: "/projects/autocare/screen1.webp", alt: "Garage home screen: vehicle cards with service status, an oil-change alert and recent activity" },
-      { src: "/projects/autocare/screen2.webp", alt: "Log Service form: vehicle, service type, date, odometer reading, cost, shop and notes" },
-      { src: "/projects/autocare/screen3.webp", alt: "Vehicle detail: total mileage, spend and a dated service timeline" },
+      { src: "/projects/riyalog/dashboard.webp", alt: "Demo garage dashboard showing the vehicle and recent costs" },
+      { src: "/projects/riyalog/service-record.webp", alt: "Add service record form with sample mileage, service type, and cost" },
+      { src: "/projects/riyalog/vehicle-history.webp", alt: "Vehicle details with sample mileage, oil-change history, and next service" },
     ],
   },
   {
@@ -108,8 +108,8 @@ export const projects: readonly Project[] = [
     repo: "https://github.com/pathmakantha/CulturalLearn-Mobile",
   },
   {
-    name: "Gogo",
-    image: { src: "/projects/gogo.png", alt: "Gogo trip planner screens showing destination discovery and itinerary planning" },
+    name: "Ceylora",
+    image: { src: "/projects/gogo.png", alt: "Ceylora trip planner prototype screens showing destination discovery and itinerary planning" },
     role: "Mobile product engineer",
     description:
       "Built budget-based itinerary setup, destination discovery, and OTP sign-in for a Sri Lanka trip planner. The React Native app uses Firebase Authentication and i18next, with English implemented and five languages scaffolded.",

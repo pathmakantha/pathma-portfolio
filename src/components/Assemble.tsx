@@ -97,22 +97,22 @@ export function Assemble() {
             )}
           </div>
 
-          <ul aria-label="AutoCare screenshots" className="m-0 grid grid-cols-3 items-start gap-2 p-0 sm:gap-4">
+          <ul aria-label={`${build.name} screenshots`} className="m-0 grid grid-cols-1 items-start gap-3 p-0 sm:grid-cols-2">
             {build.screens.map((screen, index) => (
-              <li key={screen.src} className="min-w-0">
+              <li key={screen.src} className={index === 0 ? "min-w-0 sm:col-span-2" : "min-w-0"}>
                 <Reveal delay={index * 0.08}>
                   <a
                     href={screen.src}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Open full-size screenshot: ${screen.alt} (opens in a new tab)`}
-                    className="relative block aspect-[780/1688] overflow-hidden rounded-xl border border-line-2 bg-card hover:border-accent"
+                    className="relative block aspect-[1363/936] overflow-hidden rounded-xl border border-line-2 bg-card hover:border-accent"
                   >
                     <Image
                       src={screen.src}
                       alt={screen.alt}
                       fill
-                      sizes="(min-width: 1280px) 172px, (min-width: 1024px) 15vw, 30vw"
+                      sizes={index === 0 ? "(min-width: 1024px) 45vw, 95vw" : "(min-width: 1024px) 23vw, (min-width: 640px) 47vw, 95vw"}
                       className="object-cover"
                     />
                   </a>
